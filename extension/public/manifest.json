@@ -1,0 +1,11 @@
+{
+    "manifest_version": 3,
+    "name": "yt-dlp extension",
+    "version": "1.0",
+    "description": "Youtube Downloader",
+    "action": {
+      "default_popup": "index.html"
+    },
+    "permissions": [],
+    "host_permissions": ["<all_urls>"]
+  }

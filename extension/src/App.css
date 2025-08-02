@@ -1,0 +1,12 @@
+*{
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+/* table{
+  
+} */
+
+input[type="number"]{
+  width:50px;
+}
