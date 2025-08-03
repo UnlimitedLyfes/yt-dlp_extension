@@ -8,6 +8,17 @@ th{
   min-width:64px;
 } 
 
-input[type="number"]{
-  width:50px;
+input[type="url"]{
+  width:180px;
+}
+
+.download-button-td{
+  text-align: center;
+}
+
+.download-button-td button{
+  width:210px;
+  margin-left:33px;
+  background-color: #AB3D3D;
+  color:white;
 }

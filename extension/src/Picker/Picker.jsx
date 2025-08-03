@@ -27,7 +27,7 @@ function Picker({options, name, evenSpacing = false, setState=null}){
 }
 Picker.propTypes = {
     options: PropTypes.array,
-    name: PropTypes.name,
+    name: PropTypes.string,
     evenSpacing: PropTypes.bool
 }
 export default Picker

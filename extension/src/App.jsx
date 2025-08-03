@@ -38,6 +38,11 @@ function App() {
             <th>Res</th>
             <td><Picker options = {['144p', '360p']} name="res" evenSpacing={true}/></td>
           </tr>
+          <tr>
+            <td colSpan={2} className = 'download-button-td'>
+              <button >Download!</button>
+            </td>
+          </tr>
         </tbody>
       </table>
      
