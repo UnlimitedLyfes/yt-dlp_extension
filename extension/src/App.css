@@ -3,9 +3,10 @@
   box-sizing: border-box;
 }
 
-/* table{
-  
-} */
+th{
+  text-align:right;
+  min-width:64px;
+} 
 
 input[type="number"]{
   width:50px;
