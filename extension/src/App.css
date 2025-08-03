@@ -8,6 +8,25 @@ th{
   min-width:64px;
 } 
 
+tr{
+  height:25px;
+}
+
+.urlTd{
+  display:flex;
+  align-items: center;
+}
+
+.urlTd .checkURL{
+  height: 22px;
+  width: 22px;
+  margin-left:2px;
+  background-color: rgb(25, 109, 25);
+  border:none;
+  border-radius: 3px;
+  padding:0;
+}
+
 input[type="url"]{
   width:180px;
 }
@@ -21,4 +40,8 @@ input[type="url"]{
   margin-left:33px;
   background-color: #AB3D3D;
   color:white;
+}
+
+.videoPicker{
+  width:115px;
 }

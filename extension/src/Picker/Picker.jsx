@@ -3,6 +3,7 @@
 import styles from './Picker.module.css'
 import PropTypes from 'prop-types'
 
+
 function Picker({options, name, evenSpacing = false, setState=null}){
     let divStyle = evenSpacing ? styles.pickerEqual : styles.picker; //Style of div affects children's styles too
     
