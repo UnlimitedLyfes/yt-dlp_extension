@@ -1,11 +1,12 @@
 /*global chrome*/
 import Picker from './Picker/Picker.jsx'
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import './App.css'
 
 function App() {
   // For detecting if Video# should be shown
-  const [form, setForm] = useState('Video')
+  const [pickedType, setPickedType] = useState('Video')
+  const formRef = useRef()
 
   //Display video picked based on pickedType (video or playlist)
   function displayVideoPicker(){
@@ -14,21 +15,31 @@ function App() {
       return (
         <tr>
           <th>Video #</th>
-          <td><input type='text' placeholder='1,3-8,19' className='videoPicker'/></td>
+          <td><input name="videoNumbers" type='text' placeholder='1,3-8,19' className='videoPicker'/></td>
         </tr>
       )}
     }
 
-    function handleDownload(){
-      const port = chrome.runtime.connectNative('com.my_company.my_application');
+    //Handles native messaging
+    function sendToApp(args){
       chrome.runtime.sendNativeMessage(
         'local.unlimitedlyfes.ytdlp_extension',
-        {text: 'Hello'},
+        {text: args},
         function (response) {
           console.log('Received ' + response);
         }
       );
     }
+
+    //When Download is clicked turn form into string arguments
+    function handleDownload(e){
+      e.preventDefault();
+      const formData = new FormData(formRef.current);
+      const data = Object.fromEntries(formData.entries());
+      sendToApp(data.url); //temporary
+    }
+    
+    
   // //connect to youtube api to see how many videos in playlist and the selected video when i hit the check button
   // const https = require("https");
 
@@ -54,13 +65,13 @@ function App() {
 
 
   return (
-    <>
+    <form ref = {formRef} onSubmit = {handleDownload}>
       <table>
         <tbody>
           <tr>
             <th>URL</th>
             <td className='urlTd'>
-              <input type="url" placeholder='https://...'/>
+              <input name="url" type="url" placeholder='https://...'/>
               <button className='checkURL'>✔️</button>
             </td>
           </tr>
@@ -79,12 +90,12 @@ function App() {
           </tr>
           <tr>
             <td colSpan={2} className = 'download-button-td'>
-              <button onClick={handleDownload}>Download!</button>
+              <button type="submit">Download!</button>
             </td>
           </tr>
         </tbody>
       </table>
-    </>
+    </form>
   )
 }
 
