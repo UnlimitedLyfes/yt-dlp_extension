@@ -36,7 +36,7 @@
 }
 
 .pickerLabel:has(.pickerInput:checked){
-    background-color: rgb(61, 171, 171);
+    background-color: #3dabab;
 }
 
 .pickerInput{

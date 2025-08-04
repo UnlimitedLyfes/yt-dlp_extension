@@ -1,10 +1,11 @@
+/*global chrome*/
 import Picker from './Picker/Picker.jsx'
 import React, { useState } from 'react'
 import './App.css'
 
 function App() {
   // For detecting if Video# should be shown
-  const [pickedType, setPickedType] = useState('Video')
+  const [form, setForm] = useState('Video')
 
   //Display video picked based on pickedType (video or playlist)
   function displayVideoPicker(){
@@ -18,6 +19,16 @@ function App() {
       )}
     }
 
+    function handleDownload(){
+      const port = chrome.runtime.connectNative('com.my_company.my_application');
+      chrome.runtime.sendNativeMessage(
+        'local.unlimitedlyfes.ytdlp_extension',
+        {text: 'Hello'},
+        function (response) {
+          console.log('Received ' + response);
+        }
+      );
+    }
   // //connect to youtube api to see how many videos in playlist and the selected video when i hit the check button
   // const https = require("https");
 
@@ -68,7 +79,7 @@ function App() {
           </tr>
           <tr>
             <td colSpan={2} className = 'download-button-td'>
-              <button >Download!</button>
+              <button onClick={handleDownload}>Download!</button>
             </td>
           </tr>
         </tbody>

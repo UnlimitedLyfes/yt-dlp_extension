@@ -1,0 +1,7 @@
+{
+    "name": "local.unlimitedlyfes.ytdlp_extension",
+    "description": "local app for yt-dlp extension",
+    "path": "E:\\dHTML\\2025-07-31_yt-dlp\\localapp\\index.js",
+    "type": "stdin",
+    "allowed_origins": ["chrome-extension://cpbdnbfheknfljckccoknbhnmacafbkh/"]
+  }
