@@ -1,8 +1,29 @@
-const testMessage = { text: "https://example.com" };
-const messageStr = JSON.stringify(testMessage);
-const messageBuffer = Buffer.alloc(4 + Buffer.byteLength(messageStr));
-messageBuffer.writeUInt32LE(Buffer.byteLength(messageStr), 0);
-messageBuffer.write(messageStr, 4);
+const { spawn } = require("node:child_process");
+const path = require("path");
+const os = require("os");
 
-process.stdin.push(messageBuffer);
-require("./index.js");
+handleMessage({ text: "https://www.youtube.com/watch?v=zpiv39ELDjk" });
+
+function handleMessage(message) {
+  const downloadsPath = path.join(os.homedir(), "Downloads");
+  const args = ['-P', downloadsPath, message.text];
+
+  executeCommand("yt-dlp", args);
+}
+
+
+function executeCommand(command, arguments) {
+  const exec = spawn(command, arguments);
+
+  exec.stdout.on("data", (data) => {
+    console.log(`stdout: ${data}`);
+  });
+
+  exec.stderr.on("data", (data) => {
+    console.error(`stderr: ${data}`);
+  });
+
+  exec.on("close", (code) => {
+    console.log(`child process exited with code ${code}`);
+  });
+}

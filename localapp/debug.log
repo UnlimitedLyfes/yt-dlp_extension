@@ -1,0 +1,28 @@
+stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=zpiv39ELDjk
+
+stdout: [youtube] zpiv39ELDjk: Downloading webpage
+
+stdout: [youtube] zpiv39ELDjk: Downloading tv client config
+
+stdout: [youtube] zpiv39ELDjk: Downloading tv player API JSON
+
+stdout: [youtube] zpiv39ELDjk: Downloading ios player API JSON
+
+stdout: [youtube] zpiv39ELDjk: Downloading m3u8 information
+
+stdout: [info] zpiv39ELDjk: Downloading 1 format(s): 18
+
+stdout: [download] Destination: C:\Users\kurt\Downloads\MAURICIO I CAN'T MOVE IT MOVE IT ANYMORE [zpiv39ELDjk].mp4
+
+stdout: [download]   0.8% of  127.96KiB at  Unknown B/s ETA Unknown
+stdout: [download]   2.3% of  127.96KiB at  Unknown B/s ETA Unknown
+stdout: [download]   5.5% of  127.96KiB at    6.64MiB/s ETA 00:00  
+stdout: [download]  11.7% of  127.96KiB at    7.24MiB/s ETA 00:00
+stdout: [download]  24.2% of  127.96KiB at   14.96MiB/s ETA 00:00
+stdout: [download]  49.2% of  127.96KiB at   15.38MiB/s ETA 00:00
+stdout: [download]  99.3% of  127.96KiB at   24.81MiB/s ETA 00:00
+stdout: [download] 100.0% of  127.96KiB at   24.99MiB/s ETA 00:00
+stdout: [download] 100% of  127.96KiB in 00:00:00 at 3.05MiB/s   
+stdout: 
+
+child process exited with code 0

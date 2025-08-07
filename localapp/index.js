@@ -21,12 +21,8 @@ const { exitCode } = require("node:process");
         // console.log rewrite to write to file
         var util = require("util");
         var log_file = fs.createWriteStream(__dirname + "/debug.log", { flags: "w" });
-        var log_stdout = process.stdout;
-
         console.log = function (d) {
-          //
           log_file.write(util.format(d) + "\n");
-          log_stdout.write(util.format(d) + "\n");
         };
 
 let buffer = Buffer.alloc(0);
@@ -46,7 +42,6 @@ process.stdin.on("readable", () => {
         const message = JSON.parse(msgBuf.toString());
         console.error('Message: ', message)
         handleMessage(message);
-        process.exit(0);
       } else {
         break; // wait for more data
       }
@@ -56,7 +51,7 @@ process.stdin.on("readable", () => {
 
 function handleMessage(message) {
   const downloadsPath = path.join(os.homedir(), "Downloads");
-  const args = [`-P ${downloadsPath}`, message.text];
+  const args = ["-P", downloadsPath, message.text];
 
   executeCommand("yt-dlp", args);
 
@@ -74,8 +69,9 @@ function sendResponse(msg) {
 }
 
 function executeCommand(command, arguments) {
+  
   const exec = spawn(command, arguments);
-
+  
   exec.stdout.on("data", (data) => {
     console.log(`stdout: ${data}`);
   });
