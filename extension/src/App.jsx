@@ -22,12 +22,12 @@ function App() {
 
     //Handles native messaging
     function sendToApp(args){
-      console.log("Sending" + args);
+      console.log("Sending " + args, typeof(args));
       chrome.runtime.sendNativeMessage(
         'local.unlimitedlyfes.ytdlp_extension',
         {text: args},
         function (response) {
-          console.log('Received ' + response);
+          console.log('Received', response);
         }
       );
     }
