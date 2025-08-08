@@ -49,13 +49,13 @@ process.stdin.on("readable", () => {
   }
 });
 
-function handleMessage(message) {
+function handleMessage(argumentsObj) {
   const downloadsPath = path.join(os.homedir(), "Downloads");
-  const args = ["-P", downloadsPath, message.text];
+  const separatedArguments = argumentsObj.text.split(" ");
+  const completedArgs = ["-P", downloadsPath, ...separatedArguments];
+  executeCommand("yt-dlp", completedArgs);
 
-  executeCommand("yt-dlp", args);
-
-  sendResponse({ args });
+  sendResponse({ completedArgs });
 }
 
 function sendResponse(msg) {
