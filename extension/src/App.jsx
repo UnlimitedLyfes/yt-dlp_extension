@@ -1,13 +1,14 @@
 /*global chrome*/
 import Picker from './Picker/Picker.jsx'
-import React, { useState, useRef } from 'react'
+import React, { useState } from 'react'
 import './App.css'
 
 function App() {
   // For detecting if Video# should be shown
   //const [pickedType, setPickedType] = useState('Video')
-  const formRef = useRef()  // for non picker inputs
+  //const formRef = useRef()  // for non picker inputs
   const [options, setOptions] = useState({
+    url: "",
     type: "Video",
     format: "Video",
     res: ""
@@ -49,60 +50,37 @@ function App() {
 
   //When Download is clicked turn form into string arguments
   function handleDownload(e){
-    e.preventDefault();
-    const formData = new FormData(formRef.current);
-    const data = Object.fromEntries(formData.entries());
-    const stringArg = stringifyArguments(data)
+    e.preventDefault();;
+    const stringArg = stringifyArguments()
     sendToApp(stringArg);
   }
       
-  function stringifyArguments(data){
-    const url = data.url
+  //combine options to one string for sending 
+  function stringifyArguments(){
     const flags = [];
     switch(options.format){
       case "Video":
         
         break;
       case "Audio":
-        flags.push("-f ba")
+        flags.push("-f \"ba\"")
     }
     const stringFlags = flags.join(" ");
-    return stringFlags + " " + url;
+    return stringFlags + " " + options.url;
   }
 
-  // }
-  // //connect to youtube api to see how many videos in playlist and the selected video when i hit the check button
-  // const https = require("https");
+  // To check if gonna show video# for playlists
 
-  // const options = {
-  //   hostname: "www.googleapis.com",
-  //   path: "/youtube/v3/search",
-  //   method: "GET"
-  // }
-
-
-  // const req = https.request(options, (res) => {
-  //   let data = "";
-
-  //   res.on("data", (chunk) => {
-  //     data += chunk;
-  //   })
-
-  //   res.on("end", () => {
-  //     const parsed = JSON.parse(data);
-      
-  //   });
-  // })
 
 
   return (
-    <form ref = {formRef} onSubmit = {handleDownload}>
+    <form onSubmit = {handleDownload}>
       <table>
         <tbody>
           <tr>
             <th>URL</th>
             <td className='urlTd'>
-              <input name="url" type="url" placeholder='https://...'/>
+              <input name="url" type="url" placeholder='https://...' onBlur={e => { setObjectState(setOptions, "url")(e.target.value) }}/>
               <button className='checkURL'>✔️</button>
             </td>
           </tr>

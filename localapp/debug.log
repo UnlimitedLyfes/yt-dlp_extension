@@ -1,3 +1,4 @@
+Executing command: yt-dlp -P C:\Users\kurt\Downloads -f ba https://www.youtube.com/watch?v=zpiv39ELDjk
 stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=zpiv39ELDjk
 
 stdout: [youtube] zpiv39ELDjk: Downloading webpage
@@ -10,18 +11,13 @@ stdout: [youtube] zpiv39ELDjk: Downloading ios player API JSON
 
 stdout: [youtube] zpiv39ELDjk: Downloading m3u8 information
 
-stdout: [info] zpiv39ELDjk: Downloading 1 format(s): 251
+stdout: [info] Testing format 234
 
-stdout: [download] Destination: C:\Users\kurt\Downloads\MAURICIO I CAN'T MOVE IT MOVE IT ANYMORE [zpiv39ELDjk].webm
+stdout: [info] zpiv39ELDjk: Downloading 1 format(s): 234
 
-stdout: [download]   1.1% of   90.97KiB at  500.39KiB/s ETA 00:00
-stdout: [download]   3.3% of   90.97KiB at  749.74KiB/s ETA 00:00
-stdout: [download]   7.7% of   90.97KiB at    1.37MiB/s ETA 00:00
-stdout: [download]  16.5% of   90.97KiB at    2.09MiB/s ETA 00:00
-stdout: [download]  34.1% of   90.97KiB at    3.37MiB/s ETA 00:00
-stdout: [download]  69.3% of   90.97KiB at    6.15MiB/s ETA 00:00
-stdout: [download] 100.0% of   90.97KiB at    7.41MiB/s ETA 00:00
-stdout: [download] 100% of   90.97KiB in 00:00:00 at 1.31MiB/s   
+stdout: [download] C:\Users\kurt\Downloads\MAURICIO I CAN'T MOVE IT MOVE IT ANYMORE [zpiv39ELDjk].mp4 has already been downloaded
+
+stdout: [download] 100% of  127.96KiB
 stdout: 
 
 child process exited with code 0

@@ -53,6 +53,7 @@ function handleMessage(argumentsObj) {
   const downloadsPath = path.join(os.homedir(), "Downloads");
   const separatedArguments = argumentsObj.text.split(" ");
   const completedArgs = ["-P", downloadsPath, ...separatedArguments];
+  console.log("Executing command: " + "yt-dlp " + completedArgs.join(" "));
   executeCommand("yt-dlp", completedArgs);
 
   sendResponse({ completedArgs });
