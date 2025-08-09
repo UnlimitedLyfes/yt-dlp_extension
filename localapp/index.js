@@ -50,9 +50,10 @@ process.stdin.on("readable", () => {
 });
 
 function handleMessage(argumentsObj) {
-  const downloadsPath = path.join(os.homedir(), "Downloads");
-  const separatedArguments = argumentsObj.text.split(" ");
-  const completedArgs = ["-P", downloadsPath, ...separatedArguments];
+  const defaultDownloadsPath = path.join(os.homedir(), "Downloads");
+  const completedArgs = argumentsObj.argumentsArray;
+  if(completedArgs[0] !== '-P') // use default downloads path if no path provided
+    completedArgs.splice(0, 0, "-P", defaultDownloadsPath)
   console.log("Executing command: " + "yt-dlp " + completedArgs.join(" "));
   executeCommand("yt-dlp", completedArgs);
 

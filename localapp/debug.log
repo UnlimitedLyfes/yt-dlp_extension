@@ -11,13 +11,18 @@ stdout: [youtube] zpiv39ELDjk: Downloading ios player API JSON
 
 stdout: [youtube] zpiv39ELDjk: Downloading m3u8 information
 
-stdout: [info] Testing format 234
+stdout: [info] zpiv39ELDjk: Downloading 1 format(s): 251
 
-stdout: [info] zpiv39ELDjk: Downloading 1 format(s): 234
+stdout: [download] Destination: C:\Users\kurt\Downloads\MAURICIO I CAN'T MOVE IT MOVE IT ANYMORE [zpiv39ELDjk].webm
 
-stdout: [download] C:\Users\kurt\Downloads\MAURICIO I CAN'T MOVE IT MOVE IT ANYMORE [zpiv39ELDjk].mp4 has already been downloaded
-
-stdout: [download] 100% of  127.96KiB
+stdout: [download]   1.1% of   90.97KiB at  Unknown B/s ETA Unknown
+stdout: [download]   3.3% of   90.97KiB at  Unknown B/s ETA Unknown
+stdout: [download]   7.7% of   90.97KiB at  Unknown B/s ETA Unknown
+stdout: [download]  16.5% of   90.97KiB at  Unknown B/s ETA Unknown
+stdout: [download]  34.1% of   90.97KiB at  Unknown B/s ETA Unknown
+stdout: [download]  69.3% of   90.97KiB at   20.54MiB/s ETA 00:00  
+stdout: [download] 100.0% of   90.97KiB at   22.23MiB/s ETA 00:00
+stdout: [download] 100% of   90.97KiB in 00:00:00 at 1.54MiB/s   
 stdout: 
 
 child process exited with code 0

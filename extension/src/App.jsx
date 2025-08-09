@@ -41,7 +41,7 @@ function App() {
     console.log("Sending " + args, typeof(args));
     chrome.runtime.sendNativeMessage(
       'local.unlimitedlyfes.ytdlp_extension',
-      {text: args},
+      {argumentsArray: args},
       function (response) {
         console.log('Received', response);
       }
@@ -50,23 +50,24 @@ function App() {
 
   //When Download is clicked turn form into string arguments
   function handleDownload(e){
-    e.preventDefault();;
-    const stringArg = stringifyArguments()
-    sendToApp(stringArg);
+    e.preventDefault();
+    const argumentsArray = formatArguments()
+    sendToApp(argumentsArray);
   }
       
   //combine options to one string for sending 
-  function stringifyArguments(){
-    const flags = [];
+  function formatArguments(){
+   //const downloadLocation; //For later, but the localapp has default: downloads folder
+    const argumentsArray = [];
     switch(options.format){
       case "Video":
         
         break;
       case "Audio":
-        flags.push("-f \"ba\"")
+        argumentsArray.push("-f", "ba")
     }
-    const stringFlags = flags.join(" ");
-    return stringFlags + " " + options.url;
+    argumentsArray.push(options.url);
+    return argumentsArray;
   }
 
   // To check if gonna show video# for playlists
