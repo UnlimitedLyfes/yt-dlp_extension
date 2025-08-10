@@ -92,7 +92,7 @@ function App() {
             <th>URL</th>
             <td className='urlTd'>
               <input name="url" type="url" placeholder='https://...' onBlur={e => { setObjectState(setOptions, "url", e.target.value) }}/>
-              <button className='checkURL' onClick={checkURL}>✔️</button>
+              <button type="button" className='checkURL' onClick={checkURL}>✔️</button>
             </td>
           </tr>
             {displayVideoPicker()}
