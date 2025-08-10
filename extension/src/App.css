@@ -25,6 +25,7 @@ tr{
   border:none;
   border-radius: 3px;
   padding:0;
+  cursor:pointer;
 }
 
 input[type="url"]{

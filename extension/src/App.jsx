@@ -15,14 +15,14 @@ function App() {
   })
 
   // Because I made Picker to accept variables with one value, not objects.
-  function setObjectState(setFunction, key){
-    return (v) => {
-      setFunction(prevState => ({
-        ...prevState,
-        [key]: v
-      }))
-    }
+
+  function setObjectState(setFunction, key, newValue){
+    setFunction(prevState => ({
+      ...prevState,
+      [key]: newValue
+    }))
   }
+
 
   //Display video picked based on pickedType (video or playlist)
   function displayVideoPicker(){
@@ -70,8 +70,18 @@ function App() {
     return argumentsArray;
   }
 
+  // Check button pressed:
+  function checkURL(){
+    console.log("Checking URL: " + options.url.includes("com/playlist"))
+    if(options.url.match("com/playlist")){
+      setObjectState(setOptions, "type", "Playlist")
+    }
+    else{
+      setObjectState(setOptions, "type", "Video")
+    }
+  }
   // To check if gonna show video# for playlists
-
+  
 
 
   return (
@@ -81,22 +91,18 @@ function App() {
           <tr>
             <th>URL</th>
             <td className='urlTd'>
-              <input name="url" type="url" placeholder='https://...' onBlur={e => { setObjectState(setOptions, "url")(e.target.value) }}/>
-              <button className='checkURL'>✔️</button>
+              <input name="url" type="url" placeholder='https://...' onBlur={e => { setObjectState(setOptions, "url", e.target.value) }}/>
+              <button className='checkURL' onClick={checkURL}>✔️</button>
             </td>
-          </tr>
-          <tr>
-            <th>Type</th>
-            <td> <Picker options = {["Video", "Playlist"]} name="type" evenSpacing={true} setState={setObjectState(setOptions, "type")}/> </td>
           </tr>
             {displayVideoPicker()}
           <tr>
             <th>Format</th>
-            <td><Picker options = {['Video', 'Audio']} name="format" evenSpacing={true} setState={setObjectState(setOptions, "format")}/></td>
+            <td><Picker options = {['Video', 'Audio']} name="format" evenSpacing={true} setState={v => setObjectState(setOptions, "format", v)}/></td>
           </tr>
           <tr>
             <th>Res</th>
-            <td><Picker options = {['144p', '360p']} name="res" evenSpacing={true} setState={setObjectState(setOptions, "res")}/></td>
+            <td><Picker options = {['144p', '360p']} name="res" evenSpacing={true} setState={v => setObjectState(setOptions, "res", v)}/></td>
           </tr>
           <tr>
             <td colSpan={2} className = 'download-button-td'>

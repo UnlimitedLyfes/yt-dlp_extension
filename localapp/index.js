@@ -1,17 +1,3 @@
-// process.stdin.on("readable", () => {
-//   const chunk = process.stdin.read(4);
-//   const msgLength = chunk.readUInt32LE(0);
-
-//   chunk = process.stdin.read(msgLength);
-
-//   const message = JSON.parse(chunk.toString());
-
-//   const arguments = message.text;
-//   const command = spawn("yt-dlp", arguments);
-// });
-
-// const arguments = passedMessage.split(' ');
-
 const { spawn } = require("node:child_process");
 const os = require("os");
 const path = require("path");
