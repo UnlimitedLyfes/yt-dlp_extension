@@ -1,0 +1,9 @@
+1. Fix Child Killing. Maybe have a file store PIDs, 
+    kill those PIDs, however, check if they are yt-dlp processes.
+    - The current killing thing might be broken. It says "killed {PID}"
+        but the yt-dlp still downloads
+
+2. OnConnect, send current download data
+3. List formats and parse and send to extension
+4. Get video title and thumbnail (optional)
+5. Options which includes download location
