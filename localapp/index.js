@@ -2,8 +2,7 @@ const { spawn, ChildProcess } = require("node:child_process");
 const os = require("os");
 const path = require("path");
 const fs = require("fs");
-
-
+const treeKill = require("tree-kill");
 
 // console.log rewrite to write to file
 var util = require("util");
@@ -70,7 +69,7 @@ function handleYTDLP(ytdlpArguments){
 function killAllChildren() {
   processesArray.forEach((proc, idx) => {
     try {
-      proc.kill();
+      treeKill(proc.pid);
       console.log(`Killed process PID: ${proc.pid}`);
     } catch (e) {
       console.log(`Failed to kill process PID: ${proc.pid} - ${e.message}`);

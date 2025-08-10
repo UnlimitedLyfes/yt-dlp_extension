@@ -1,0 +1,139 @@
+Message:YTDLP https://www.youtube.com/playlist?list=PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM
+Executing command: yt-dlp -P C:\Users\kurt\Downloads https://www.youtube.com/playlist?list=PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM
+stdout: [youtube:tab] Extracting URL: https://www.youtube.com/playlist?list=PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM
+
+stdout: [youtube:tab] PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM: Downloading webpage
+
+stdout: [youtube:tab] PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM: Redownloading playlist API JSON with unavailable videos
+
+stdout: [download] Downloading playlist: Non Lo-fi Summer Mix
+
+stdout: [youtube:tab] PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM page 1: Downloading API JSON
+
+stdout: [youtube:tab] Playlist Non Lo-fi Summer Mix: Downloading 12 items of 12
+
+stdout: [download] Downloading item 1 of 12
+
+stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=i7vaj20oMmA
+
+stdout: [youtube] i7vaj20oMmA: Downloading webpage
+
+stdout: [youtube] i7vaj20oMmA: Downloading tv client config
+
+stdout: [youtube] i7vaj20oMmA: Downloading tv player API JSON
+
+stdout: [youtube] i7vaj20oMmA: Downloading ios player API JSON
+
+stdout: [youtube] i7vaj20oMmA: Downloading m3u8 information
+
+stdout: [info] Testing format 232
+
+stdout: [info] Testing format 234
+
+stdout: [info] i7vaj20oMmA: Downloading 1 format(s): 18
+
+stdout: [download] Destination: C:\Users\kurt\Downloads\Kid Quill - A Song To Sing (feat. Mark Battles & Devvon Terrell) [i7vaj20oMmA].mp4
+
+stdout: [download]   0.0% of    4.83MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.1% of    4.83MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.1% of    4.83MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.3% of    4.83MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.6% of    4.83MiB at   15.36MiB/s ETA 00:00  
+stdout: [download]   1.3% of    4.83MiB at   31.22MiB/s ETA 00:00
+stdout: [download]   2.6% of    4.83MiB at    5.86MiB/s ETA 00:00
+stdout: [download]   5.2% of    4.83MiB at   11.23MiB/s ETA 00:00
+stdout: [download]  10.3% of    4.83MiB at   18.38MiB/s ETA 00:00
+stdout: [download]  20.7% of    4.83MiB at   27.62MiB/s ETA 00:00
+stdout: [download]  41.4% of    4.83MiB at   41.50MiB/s ETA 00:00
+stdout: [download]  82.9% of    4.83MiB at   56.98MiB/s ETA 00:00
+stdout: [download] 100.0% of    4.83MiB at   65.95MiB/s ETA 00:00
+stdout: [download] 100% of    4.83MiB in 00:00:00 at 44.92MiB/s  
+stdout: 
+
+stdout: [download] Downloading item 2 of 12
+
+stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=CmDmUeviRXU
+
+stdout: [youtube] CmDmUeviRXU: Downloading webpage
+
+stdout: [youtube] CmDmUeviRXU: Downloading tv client config
+
+stdout: [youtube] CmDmUeviRXU: Downloading tv player API JSON
+
+stdout: [youtube] CmDmUeviRXU: Downloading ios player API JSON
+
+stdout: [youtube] CmDmUeviRXU: Downloading m3u8 information
+
+stdout: [info] Testing format 232
+
+stdout: [info] Testing format 234
+
+stdout: [info] CmDmUeviRXU: Downloading 1 format(s): 18
+
+stdout: [download] Destination: C:\Users\kurt\Downloads\Luke Christopher - 100 Fans [CmDmUeviRXU].mp4
+
+stdout: [download]   0.0% of    3.95MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.1% of    3.95MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.2% of    3.95MiB at    3.66MiB/s ETA 00:01  
+stdout: [download]   0.4% of    3.95MiB at    7.85MiB/s ETA 00:00
+stdout: [download]   0.8% of    3.95MiB at   10.65MiB/s ETA 00:00
+stdout: [download]   1.6% of    3.95MiB at    8.99MiB/s ETA 00:00
+stdout: [download]   3.1% of    3.95MiB at    5.68MiB/s ETA 00:00
+stdout: [download]   6.3% of    3.95MiB at    6.24MiB/s ETA 00:00
+stdout: [download]  12.6% of    3.95MiB at    8.48MiB/s ETA 00:00
+stdout: [download]  25.3% of    3.95MiB at   10.31MiB/s ETA 00:00
+stdout: [download]  50.6% of    3.95MiB at   15.88MiB/s ETA 00:00
+stdout: [download] 100.0% of    3.95MiB at   21.95MiB/s ETA 00:00
+stdout: [download] 100% of    3.95MiB in 00:00:00 at 16.94MiB/s  
+stdout: 
+
+stdout: [download] Downloading item 3 of 12
+
+stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=uvlDw2McYQs
+
+stdout: [youtube] uvlDw2McYQs: Downloading webpage
+
+stdout: [youtube] uvlDw2McYQs: Downloading tv client config
+
+stdout: [youtube] uvlDw2McYQs: Downloading tv player API JSON
+
+stdout: [youtube] uvlDw2McYQs: Downloading ios player API JSON
+
+stdout: [youtube] uvlDw2McYQs: Downloading m3u8 information
+
+stdout: [info] Testing format 270
+
+stdout: [info] Testing format 234
+
+stdout: [info] uvlDw2McYQs: Downloading 1 format(s): 18
+
+stdout: [download] Destination: C:\Users\kurt\Downloads\Ollie - Almost (Prod. Boyfifty) [uvlDw2McYQs].mp4
+
+stdout: [download]   0.0% of    4.26MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.1% of    4.26MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.2% of    4.26MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.3% of    4.26MiB at  Unknown B/s ETA Unknown
+stdout: [download]   0.7% of    4.26MiB at   15.09MiB/s ETA 00:00  
+stdout: [download]   1.4% of    4.26MiB at   15.49MiB/s ETA 00:00
+stdout: [download]   2.9% of    4.26MiB at   31.22MiB/s ETA 00:00
+stdout: [download]   5.8% of    4.26MiB at   50.07MiB/s ETA 00:00
+stdout: [download]  11.7% of    4.26MiB at   62.60MiB/s ETA 00:00
+stdout: [download]  23.5% of    4.26MiB at   55.50MiB/s ETA 00:00
+stdout: [download]  46.9% of    4.26MiB at   60.58MiB/s ETA 00:00
+stdout: [download]  93.9% of    4.26MiB at   90.89MiB/s ETA 00:00
+stdout: [download] 100.0% of    4.26MiB at   94.66MiB/s ETA 00:00
+stdout: [download] 100% of    4.26MiB in 00:00:00 at 44.84MiB/s  
+stdout: 
+
+stdout: [download] Downloading item 4 of 12
+
+stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=Su31mD96oq0
+
+stdout: [youtube] Su31mD96oq0: Downloading webpage
+
+Message:KILL
+KILLING CHILDREN
+Killed process PID: 58776
+stdout: [youtube] Su31mD96oq0: Downloading tv client config
+
+child process exited with code 1
