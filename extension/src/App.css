@@ -3,6 +3,9 @@
   box-sizing: border-box;
 }
 
+table{
+  
+}
 th{
   text-align:right;
   min-width:64px;
@@ -45,4 +48,20 @@ input[type="url"]{
 
 .videoPicker{
   width:115px;
+}
+
+td:has(.failsafeButton){
+  text-align:right;
+}
+
+.failsafeButton{
+  border:none;
+  background:none;
+  cursor:pointer;
+  color:blue;
+  font-size:10px;
+  padding: 0;
+}
+.failsafeButton:hover{
+  text-decoration: underline;
 }

@@ -82,7 +82,9 @@ function App() {
   }
   // To check if gonna show video# for playlists
   
-
+  function failsafeActivate(){
+    sendToApp(["KILL"])
+  }
 
   return (
     <form onSubmit = {handleDownload}>
@@ -107,6 +109,11 @@ function App() {
           <tr>
             <td colSpan={2} className = 'download-button-td'>
               <button type="submit">Download!</button>
+            </td>
+          </tr>
+          <tr>
+            <td colSpan={2}>
+              <button type='button' className="failsafeButton" onClick={failsafeActivate}>Stop all downloads</button>
             </td>
           </tr>
         </tbody>

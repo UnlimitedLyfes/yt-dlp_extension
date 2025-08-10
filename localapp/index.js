@@ -1,17 +1,20 @@
-const { spawn } = require("node:child_process");
+const { spawn, ChildProcess } = require("node:child_process");
 const os = require("os");
 const path = require("path");
 const fs = require("fs");
 const { exitCode } = require("node:process");
 
-        // console.log rewrite to write to file
-        var util = require("util");
-        var log_file = fs.createWriteStream(__dirname + "/debug.log", { flags: "w" });
-        console.log = function (d) {
-          log_file.write(util.format(d) + "\n");
-        };
+// console.log rewrite to write to file
+var util = require("util");
+var log_file = fs.createWriteStream(__dirname + "/debug.log", { flags: "w" });
+console.log = function (d) {
+  log_file.write(util.format(d) + "\n");
+};
 
+const processesArray = [];
 let buffer = Buffer.alloc(0);
+
+
 
 process.stdin.on("readable", () => {
   let chunk;
@@ -36,6 +39,13 @@ process.stdin.on("readable", () => {
 });
 
 function handleMessage(argumentsObj) {
+  if(argumentsObj.argumentsArray[0] === 'KILL'){
+    console.log("KILLING CHILDREN")
+    killAllChildren();
+    sendResponse({ response: "Killed all children"});
+    return;
+  }
+
   const defaultDownloadsPath = path.join(os.homedir(), "Downloads");
   const completedArgs = argumentsObj.argumentsArray;
   if(completedArgs[0] !== '-P') // use default downloads path if no path provided
@@ -44,6 +54,18 @@ function handleMessage(argumentsObj) {
   executeCommand("yt-dlp", completedArgs);
 
   sendResponse({ completedArgs });
+}
+
+function killAllChildren() {
+  processesArray.forEach((proc, idx) => {
+    try {
+      proc.kill("SIGKILL");
+      console.log(`Killed process PID: ${proc.pid}`);
+    } catch (e) {
+      console.log(`Failed to kill process PID: ${proc.pid} - ${e.message}`);
+    }
+  });
+  processesArray.length = 0; // Clear the array
 }
 
 function sendResponse(msg) {
@@ -58,17 +80,20 @@ function sendResponse(msg) {
 
 function executeCommand(command, arguments) {
   
-  const exec = spawn(command, arguments);
-  
-  exec.stdout.on("data", (data) => {
+  const processesArrayLength = processesArray.push(spawn(command, arguments));
+  const thisProcess = processesArray[processesArrayLength-1]
+
+  thisProcess.stdout.on("data", (data) => {
     console.log(`stdout: ${data}`);
   });
 
-  exec.stderr.on("data", (data) => {
+  thisProcess.stderr.on("data", (data) => {
     console.error(`stderr: ${data}`);
   });
 
-  exec.on("close", (code) => {
+  thisProcess.on("close", (code) => {
     console.log(`child process exited with code ${code}`);
+    const idx = processesArray.indexOf(thisProcess);
+    if(idx !== -1) processesArray.splice(idx, 1);
   });
 }
