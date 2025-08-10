@@ -43,17 +43,17 @@ function handleMessage(messageObj) {
   switch(command){
     case 'YTDLP':
       handleYTDLP(args)
-      sendMessage({ type: 'DOWNLOADSTARTED', response: args });
+      sendMessage({ type: 'DOWNLOADSTARTED', message: args });
       return;
 
     case 'KILL':
-      console.log("KILLING CHILDREN")
+      console.log("KILLING CHILDREN");
       killAllChildren();
-      sendMessage({ type: 'KILL', response: "Killed all children"});
+      sendMessage({ type: 'KILL', message: "Killed all children"});
       return;
 
     default:
-      sendMessage({ type: 'ERROR', response: "Invalid Command" })
+      sendMessage({ type: 'ERROR', message: "Invalid Command" })
       return;
   }
 }
@@ -68,12 +68,12 @@ function handleYTDLP(ytdlpArguments){
 
 function killAllChildren() {
   processesArray.forEach((proc, idx) => {
-    try {
-      treeKill(proc.pid);
+  treeKill(proc.pid, 'SIGINT', (err) => {
+    if(err)
+      console.log(`Failed to kill process PID: ${proc.pid} - ${err.message}`);
+    else
       console.log(`Killed process PID: ${proc.pid}`);
-    } catch (e) {
-      console.log(`Failed to kill process PID: ${proc.pid} - ${e.message}`);
-    }
+  });
   });
   processesArray.length = 0; // Clear the array
 }
