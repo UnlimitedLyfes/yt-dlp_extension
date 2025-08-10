@@ -4,9 +4,10 @@ import React, { useState } from 'react'
 import './App.css'
 
 function App() {
-  // For detecting if Video# should be shown
-  //const [pickedType, setPickedType] = useState('Video')
-  //const formRef = useRef()  // for non picker inputs
+  const port = chrome.runtime.connectNative('local.unlimitedlyfes.ytdlp_extension')
+  port.onMessage.addListener(msg => {
+    console.log('RECEIVED', msg);
+  })
   const [options, setOptions] = useState({
     url: "",
     type: "Video",
@@ -39,13 +40,7 @@ function App() {
   //Handles native messaging
   function sendToApp(args){
     console.log("Sending " + args, typeof(args));
-    chrome.runtime.sendNativeMessage(
-      'local.unlimitedlyfes.ytdlp_extension',
-      {argumentsArray: args},
-      function (response) {
-        console.log('Received', response);
-      }
-    );
+    port.postMessage({ argumentsArray: args });
   }
 
   //When Download is clicked turn form into string arguments
@@ -111,7 +106,7 @@ function App() {
               <button type="submit">Download!</button>
             </td>
           </tr>
-          <tr>
+          <tr className="failsafeButton-tr">
             <td colSpan={2}>
               <button type='button' className="failsafeButton" onClick={failsafeActivate}>Stop all downloads</button>
             </td>

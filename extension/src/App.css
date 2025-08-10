@@ -50,8 +50,14 @@ input[type="url"]{
   width:115px;
 }
 
-td:has(.failsafeButton){
+.failsafeButton-tr{
+  height:fit-content;
+}
+
+.failsafeButton-tr td{
   text-align:right;
+  padding:0;
+  height:fit-content;
 }
 
 .failsafeButton{
