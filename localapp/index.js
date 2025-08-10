@@ -1,17 +1,24 @@
-const { spawn, ChildProcess } = require("node:child_process");
+const { spawn, ChildProcess, execSync } = require("node:child_process");
 const os = require("os");
 const path = require("path");
 const fs = require("fs");
 const treeKill = require("tree-kill");
+const { argv0 } = require("node:process");
 
 // console.log rewrite to write to file
-var util = require("util");
-var log_file = fs.createWriteStream(__dirname + "/debug.log", { flags: "w" });
+const util = require("util");
+const log_file = fs.createWriteStream(__dirname + "/debug.log", { flags: "w" });
 console.log = function (d) {
   log_file.write(util.format(d) + "\n");
 };
 
-const processesArray = [];
+process.on("uncaughtException", (err) => {
+  console.log(`UNCAUGHT: ${err.stack}\n`);
+});
+process.on("unhandledRejection", (err) => {
+  console.log(`UNHANDLED REJECTION: ${err}\n`);
+});
+
 let buffer = Buffer.alloc(0);
 
 
@@ -58,6 +65,16 @@ function handleMessage(messageObj) {
   }
 }
 
+function sendMessage(msg) {
+  const response = Buffer.from(JSON.stringify(msg), "utf-8");
+
+  var header = Buffer.alloc(4);
+  header.writeUInt32LE(response.length, 0);
+
+  process.stdout.write(header);
+  process.stdout.write(response);
+}
+
 function handleYTDLP(ytdlpArguments){
   const defaultDownloadsPath = path.join(os.homedir(), "Downloads");
   if (ytdlpArguments[0] !== "-P") // use default downloads path if no path provided
@@ -67,43 +84,97 @@ function handleYTDLP(ytdlpArguments){
 }
 
 function killAllChildren() {
-  processesArray.forEach((proc, idx) => {
-  treeKill(proc.pid, 'SIGINT', (err) => {
-    if(err)
-      console.log(`Failed to kill process PID: ${proc.pid} - ${err.message}`);
-    else
-      console.log(`Killed process PID: ${proc.pid}`);
+  const processesArray = readProcessesFile();
+  processesArray.forEach((pid) => {
+    pid = Number(pid);
+    const name = getProcessName(pid);
+    if(name === 'yt-dlp.exe'){
+      treeKill(pid, "SIGINT", (err) => {
+        if (err)
+          console.log(
+            `Failed to kill process PID: ${pid} - ${err.message}`
+          );
+        else console.log(`Killed process PID: ${pid}`);
+      });
+    } else if (name) {
+      console.log(`Skipping PID ${pid} — now belongs to ${name}`);
+    } else {
+      console.log(`Skipping PID ${pid} — process not found`);
+    }
   });
-  });
-  processesArray.length = 0; // Clear the array
+  clearProcessesFile();
 }
 
-function sendMessage(msg) {
-  const response = Buffer.from(JSON.stringify(msg), "utf-8");
-  
-  var header = Buffer.alloc(4);
-  header.writeUInt32LE(response.length, 0);
 
-  process.stdout.write(header);
-  process.stdout.write(response);
-}
 
 function executeCommand(command, arguments) {
-  
-  const processesArrayLength = processesArray.push(spawn(command, arguments));
-  const thisProcess = processesArray[processesArrayLength-1]
+  const thisProcess = spawn(command, arguments)
+
+  addToProcessesFile(thisProcess.pid);
 
   thisProcess.stdout.on("data", (data) => {
     console.log(`stdout: ${data}`);
   });
 
   thisProcess.stderr.on("data", (data) => {
-    console.error(`stderr: ${data}`);
+    console.log(`stderr: ${data}`);
   });
 
   thisProcess.on("close", (code) => {
     console.log(`child process exited with code ${code}`);
-    const idx = processesArray.indexOf(thisProcess);
-    if(idx !== -1) processesArray.splice(idx, 1);
+    removeFromProcessesFile(thisProcess.pid);
   });
+}
+
+function addToProcessesFile(pid){
+  pid = Number(pid);
+  const data = [pid]
+  if(fs.existsSync('./processes.json')){
+    const jsonData = JSON.parse(fs.readFileSync("./processes.json", "utf8"));
+    data.push(...jsonData);
+  }
+  writeToProcessesFile(data);
+}
+
+function removeFromProcessesFile(pid){
+  pid = Number(pid);
+  if (!fs.existsSync("./processes.json")) return;
+  const data = JSON.parse(fs.readFileSync("./processes.json", "utf8"));
+  const idx = data.indexOf(pid);
+  if (idx !== -1) {
+    const newData = data.filter((v) => v !== pid);
+    writeToProcessesFile(newData);
+  }
+}
+
+function writeToProcessesFile(processesArray){
+  const processesJson = JSON.stringify(processesArray, null, 2);
+  fs.writeFileSync("./processes.json", processesJson);
+}
+
+function readProcessesFile(){
+  if(!fs.existsSync('./processes.json')) return [];
+  try {
+    return JSON.parse(fs.readFileSync("./processes.json", "utf8"));
+  } catch {
+    return [];
+  }
+}
+
+function clearProcessesFile(){
+  fs.writeFileSync('./processes.json', '[]')
+}
+
+// For checking if PID is yt-dlp
+function getProcessName(pid) {
+  try {
+    // /FO CSV = CSV format, /NH = No header
+    const output = execSync(`tasklist /FI "PID eq ${pid}" /FO CSV /NH`, { encoding: 'utf8' });
+    if (!output.trim()) return null;
+    // First CSV field is image name
+    const name = output.split(',')[0].replace(/"/g, '');
+    return name;
+  } catch {
+    return null;
+  }
 }
