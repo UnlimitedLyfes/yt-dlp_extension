@@ -2,7 +2,8 @@ const { spawn, ChildProcess } = require("node:child_process");
 const os = require("os");
 const path = require("path");
 const fs = require("fs");
-const { exitCode } = require("node:process");
+
+
 
 // console.log rewrite to write to file
 var util = require("util");
@@ -13,7 +14,6 @@ console.log = function (d) {
 
 const processesArray = [];
 let buffer = Buffer.alloc(0);
-
 
 
 process.stdin.on("readable", () => {
@@ -29,7 +29,7 @@ process.stdin.on("readable", () => {
         buffer = buffer.subarray(4 + msgLength); // remove processed
 
         const message = JSON.parse(msgBuf.toString());
-        console.error('Message: ', message)
+        console.log('Message:' + message.messageArray.join(" "))
         handleMessage(message);
       } else {
         break; // wait for more data
@@ -38,28 +38,39 @@ process.stdin.on("readable", () => {
   }
 });
 
-function handleMessage(argumentsObj) {
-  if(argumentsObj.argumentsArray[0] === 'KILL'){
-    console.log("KILLING CHILDREN")
-    killAllChildren();
-    sendResponse({ response: "Killed all children"});
-    return;
+function handleMessage(messageObj) {
+  const command = messageObj.messageArray[0];
+  const args = messageObj.messageArray.slice(1); // take only index 1+
+  switch(command){
+    case 'YTDLP':
+      handleYTDLP(args)
+      sendMessage({ type: 'DOWNLOADSTARTED', response: args });
+      return;
+
+    case 'KILL':
+      console.log("KILLING CHILDREN")
+      killAllChildren();
+      sendMessage({ type: 'KILL', response: "Killed all children"});
+      return;
+
+    default:
+      sendMessage({ type: 'ERROR', response: "Invalid Command" })
+      return;
   }
+}
 
+function handleYTDLP(ytdlpArguments){
   const defaultDownloadsPath = path.join(os.homedir(), "Downloads");
-  const completedArgs = argumentsObj.argumentsArray;
-  if(completedArgs[0] !== '-P') // use default downloads path if no path provided
-    completedArgs.splice(0, 0, "-P", defaultDownloadsPath)
-  console.log("Executing command: " + "yt-dlp " + completedArgs.join(" "));
-  executeCommand("yt-dlp", completedArgs);
-
-  sendResponse({ completedArgs });
+  if (ytdlpArguments[0] !== "-P") // use default downloads path if no path provided
+  ytdlpArguments.splice(0, 0, "-P", defaultDownloadsPath);
+  console.log("Executing command: " + "yt-dlp " + ytdlpArguments.join(" "));
+  executeCommand("yt-dlp", ytdlpArguments);
 }
 
 function killAllChildren() {
   processesArray.forEach((proc, idx) => {
     try {
-      proc.kill("SIGKILL");
+      proc.kill();
       console.log(`Killed process PID: ${proc.pid}`);
     } catch (e) {
       console.log(`Failed to kill process PID: ${proc.pid} - ${e.message}`);
@@ -68,7 +79,7 @@ function killAllChildren() {
   processesArray.length = 0; // Clear the array
 }
 
-function sendResponse(msg) {
+function sendMessage(msg) {
   const response = Buffer.from(JSON.stringify(msg), "utf-8");
   
   var header = Buffer.alloc(4);

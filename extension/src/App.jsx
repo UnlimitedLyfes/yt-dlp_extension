@@ -39,30 +39,31 @@ function App() {
 
   //Handles native messaging
   function sendToApp(args){
-    console.log("Sending " + args, typeof(args));
-    port.postMessage({ argumentsArray: args });
+    console.log("Sending", args);
+    port.postMessage({ messageArray: args });
   }
 
   //When Download is clicked turn form into string arguments
   function handleDownload(e){
     e.preventDefault();
-    const argumentsArray = formatArguments()
-    sendToApp(argumentsArray);
+    const messageArray = formatArguments()
+    sendToApp(messageArray);
   }
       
   //combine options to one string for sending 
   function formatArguments(){
    //const downloadLocation; //For later, but the localapp has default: downloads folder
-    const argumentsArray = [];
+    const messageArray = [];
+    messageArray.push("YTDLP") //To signify a ytdlp command
     switch(options.format){
       case "Video":
         
         break;
       case "Audio":
-        argumentsArray.push("-f", "ba")
+        messageArray.push("-f", "ba")
     }
-    argumentsArray.push(options.url);
-    return argumentsArray;
+    messageArray.push(options.url);
+    return messageArray;
   }
 
   // Check button pressed:
