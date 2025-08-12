@@ -1,9 +1,13 @@
+// IMPORTS ---------------------------------------------------------------------
+
 const { spawn, ChildProcess, execSync } = require("node:child_process");
 const os = require("os");
 const path = require("path");
 const fs = require("fs");
 const treeKill = require("tree-kill");
 const { argv0 } = require("node:process");
+
+// LOGGING ---------------------------------------------------------------------
 
 // console.log rewrite to write to file
 const util = require("util");
@@ -12,6 +16,7 @@ console.log = function (d) {
   log_file.write(util.format(d) + "\n");
 };
 
+//Error loggings
 process.on("uncaughtException", (err) => {
   console.log(`UNCAUGHT: ${err.stack}\n`);
 });
@@ -19,30 +24,42 @@ process.on("unhandledRejection", (err) => {
   console.log(`UNHANDLED REJECTION: ${err}\n`);
 });
 
-let buffer = Buffer.alloc(0);
+// MAIN --------------------------------------------------------------------
 
+console.log("CURRENT PROCESS PID: " + process.pid)
 
 process.stdin.on("readable", () => {
+  isDone = false;
+  const messages = readIncomingMessages();
+  messages.forEach(message => {
+    console.log("Message: " + message.messageArray.join(" "));
+    handleMessage(message);
+  })
+});
+
+// FUNCTIONS ---------------------------------------------------------------
+
+function readIncomingMessages(){
+  const messages = [];
+  let buffer = Buffer.alloc(0);
   let chunk;
+
   while ((chunk = process.stdin.read()) !== null) {
     buffer = Buffer.concat([buffer, chunk]);
-
     while (buffer.length >= 4) {
-      const msgLength = buffer.readUInt32LE(0);
-
+      const msgLength = buffer.readUInt32LE(0); // Reading from buffers doesnt consume them unlike streams
       if (buffer.length >= msgLength + 4) {
-        const msgBuf = buffer.subarray(4, 4 + msgLength);
-        buffer = buffer.subarray(4 + msgLength); // remove processed
-
-        const message = JSON.parse(msgBuf.toString());
-        console.log('Message:' + message.messageArray.join(" "))
-        handleMessage(message);
+        const msgBuf = buffer.subarray(4, 4 + msgLength); // contains message body
+        buffer = buffer.subarray(4 + msgLength); // remove processed message (header+body) for the next message processing
+        messages.push(JSON.parse(msgBuf.toString()));
       } else {
         break; // wait for more data
       }
     }
   }
-});
+  return messages;
+}
+
 
 function handleMessage(messageObj) {
   const command = messageObj.messageArray[0];
@@ -50,7 +67,7 @@ function handleMessage(messageObj) {
   switch(command){
     case 'YTDLP':
       handleYTDLP(args)
-      sendMessage({ type: 'DOWNLOADSTARTED', message: args });
+      sendMessage({ type: 'DOWNLOAD_STARTED', message: args });
       return;
 
     case 'KILL':
@@ -171,7 +188,6 @@ function getProcessName(pid) {
     // /FO CSV = CSV format, /NH = No header
     const output = execSync(`tasklist /FI "PID eq ${pid}" /FO CSV /NH`, { encoding: 'utf8' });
     if (!output.trim()) return null;
-    // First CSV field is image name
     const name = output.split(',')[0].replace(/"/g, '');
     return name;
   } catch {

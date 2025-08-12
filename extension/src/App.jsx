@@ -4,10 +4,13 @@ import React, { useState } from 'react'
 import './App.css'
 
 function App() {
+  //Receiving messages
   const port = chrome.runtime.connectNative('local.unlimitedlyfes.ytdlp_extension')
   port.onMessage.addListener(msg => {
     console.log('RECEIVED', msg);
   })
+
+  //download options picked
   const [options, setOptions] = useState({
     url: "",
     type: "Video",
@@ -16,7 +19,6 @@ function App() {
   })
 
   // Because I made Picker to accept variables with one value, not objects.
-
   function setObjectState(setFunction, key, newValue){
     setFunction(prevState => ({
       ...prevState,
@@ -46,12 +48,12 @@ function App() {
   //When Download is clicked turn form into string arguments
   function handleDownload(e){
     e.preventDefault();
-    const messageArray = formatArguments()
+    const messageArray = formatDownloadArguments()
     sendToApp(messageArray);
   }
       
   //combine options to one string for sending 
-  function formatArguments(){
+  function formatDownloadArguments(){
    //const downloadLocation; //For later, but the localapp has default: downloads folder
     const messageArray = [];
     messageArray.push("YTDLP") //To signify a ytdlp command

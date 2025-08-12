@@ -1,132 +1,25 @@
-Message:YTDLP -f ba https://www.youtube.com/playlist?list=PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM
-Executing command: yt-dlp -P C:\Users\kurt\Downloads -f ba https://www.youtube.com/playlist?list=PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM
-stdout: [youtube:tab] Extracting URL: https://www.youtube.com/playlist?list=PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM
+CURRENT PROCESS PID: 60004
+Message: YTDLP https://www.youtube.com/watch?v=zpiv39ELDjk
+Executing command: yt-dlp -P C:\Users\kurt\Downloads https://www.youtube.com/watch?v=zpiv39ELDjk
+stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=zpiv39ELDjk
 
-stdout: [youtube:tab] PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM: Downloading webpage
+stdout: [youtube] zpiv39ELDjk: Downloading webpage
 
-stdout: [youtube:tab] PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM: Redownloading playlist API JSON with unavailable videos
+stdout: [youtube] zpiv39ELDjk: Downloading tv client config
 
-stdout: [download] Downloading playlist: Non Lo-fi Summer Mix
+stdout: [youtube] zpiv39ELDjk: Downloading tv player API JSON
 
-stdout: [youtube:tab] PL0Ztln-bzKnlyrdG4zOelf6E9cmoJDaDM page 1: Downloading API JSON
+stdout: [youtube] zpiv39ELDjk: Downloading ios player API JSON
 
-stdout: [youtube:tab] Playlist Non Lo-fi Summer Mix: Downloading 12 items of 12
+stdout: [youtube] zpiv39ELDjk: Downloading m3u8 information
 
-stdout: [download] Downloading item 1 of 12
+stderr: WARNING: ffmpeg not found. The downloaded format may not be the best available. Installing ffmpeg is strongly recommended: https://github.com/yt-dlp/yt-dlp#dependencies
 
-stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=i7vaj20oMmA
+stdout: [info] zpiv39ELDjk: Downloading 1 format(s): 18
 
-stdout: [youtube] i7vaj20oMmA: Downloading webpage
+stdout: [download] C:\Users\kurt\Downloads\MAURICIO I CAN'T MOVE IT MOVE IT ANYMORE [zpiv39ELDjk].mp4 has already been downloaded
 
-stdout: [youtube] i7vaj20oMmA: Downloading tv client config
+stdout: [download] 100% of  127.96KiB
+stdout: 
 
-stdout: [youtube] i7vaj20oMmA: Downloading tv player API JSON
-
-stdout: [youtube] i7vaj20oMmA: Downloading ios player API JSON
-
-stderr: WARNING: [youtube] i7vaj20oMmA: Some web client https formats have been skipped as they are missing a url. YouTube is forcing SABR streaming for this client. See  https://github.com/yt-dlp/yt-dlp/issues/12482  for more details
-
-stdout: [youtube] i7vaj20oMmA: Downloading m3u8 information
-
-stdout: [info] Testing format 234
-
-stderr: ERROR: [download] Got error: HTTP Error 403: Forbidden
-ERROR: fragment 1 not found, unable to continue
-
-stderr: WARNING: Unable to download format 234. Skipping...
-
-stdout: [info] Testing format 233
-
-stderr: ERROR: [download] Got error: HTTP Error 403: Forbidden
-ERROR: fragment 1 not found, unable to continue
-
-stderr: WARNING: Unable to download format 233. Skipping...
-
-stderr: ERROR: [youtube] i7vaj20oMmA: Requested format is not available. Use --list-formats for a list of available formats
-
-stdout: [download] Downloading item 2 of 12
-
-stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=CmDmUeviRXU
-
-stdout: [youtube] CmDmUeviRXU: Downloading webpage
-
-stdout: [youtube] CmDmUeviRXU: Downloading tv client config
-
-stdout: [youtube] CmDmUeviRXU: Downloading tv player API JSON
-
-stdout: [youtube] CmDmUeviRXU: Downloading ios player API JSON
-
-stderr: WARNING: [youtube] CmDmUeviRXU: Some web client https formats have been skipped as they are missing a url. YouTube is forcing SABR streaming for this client. See  https://github.com/yt-dlp/yt-dlp/issues/12482  for more details
-
-stdout: [youtube] CmDmUeviRXU: Downloading m3u8 information
-
-stdout: [info] Testing format 234
-
-stderr: ERROR: [download] Got error: HTTP Error 403: Forbidden
-ERROR: fragment 1 not found, unable to continue
-
-stderr: WARNING: Unable to download format 234. Skipping...
-
-stdout: [info] Testing format 233
-
-stderr: ERROR: [download] Got error: HTTP Error 403: Forbidden
-ERROR: fragment 1 not found, unable to continue
-
-stderr: WARNING: Unable to download format 233. Skipping...
-
-stderr: ERROR: [youtube] CmDmUeviRXU: Requested format is not available. Use --list-formats for a list of available formats
-
-stdout: [download] Downloading item 3 of 12
-
-stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=uvlDw2McYQs
-
-stdout: [youtube] uvlDw2McYQs: Downloading webpage
-
-stdout: [youtube] uvlDw2McYQs: Downloading tv client config
-
-stdout: [youtube] uvlDw2McYQs: Downloading tv player API JSON
-
-stdout: [youtube] uvlDw2McYQs: Downloading ios player API JSON
-
-stderr: WARNING: [youtube] uvlDw2McYQs: Some web client https formats have been skipped as they are missing a url. YouTube is forcing SABR streaming for this client. See  https://github.com/yt-dlp/yt-dlp/issues/12482  for more details
-
-stdout: [youtube] uvlDw2McYQs: Downloading m3u8 information
-
-stdout: [info] Testing format 234
-
-stderr: ERROR: [download] Got error: HTTP Error 403: Forbidden
-ERROR: fragment 1 not found, unable to continue
-
-stderr: WARNING: Unable to download format 234. Skipping...
-
-stdout: [info] Testing format 233
-
-stderr: ERROR: [download] Got error: HTTP Error 403: Forbidden
-ERROR: fragment 1 not found, unable to continue
-
-stderr: WARNING: Unable to download format 233. Skipping...
-
-stderr: ERROR: [youtube] uvlDw2McYQs: Requested format is not available. Use --list-formats for a list of available formats
-
-stdout: [download] Downloading item 4 of 12
-
-stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=Su31mD96oq0
-
-stdout: [youtube] Su31mD96oq0: Downloading webpage
-
-stdout: [youtube] Su31mD96oq0: Downloading tv client config
-
-stdout: [youtube] Su31mD96oq0: Downloading tv player API JSON
-
-stdout: [youtube] Su31mD96oq0: Downloading ios player API JSON
-
-Message:KILL
-KILLING CHILDREN
-stderr: WARNING: [youtube] Su31mD96oq0: Some web client https formats have been skipped as they are missing a url. YouTube is forcing SABR streaming for this client. See  https://github.com/yt-dlp/yt-dlp/issues/12482  for more details
-
-stdout: [youtube] Su31mD96oq0: Downloading m3u8 information
-
-stdout: [info] Testing format 234
-
-child process exited with code 1
-Killed process PID: 50184
+child process exited with code 0
