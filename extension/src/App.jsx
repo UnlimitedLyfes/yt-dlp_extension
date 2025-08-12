@@ -5,15 +5,20 @@ import './App.css'
 
 function App() {
   //Receiving messages
-  const port = chrome.runtime.connectNative('local.unlimitedlyfes.ytdlp_extension')
-  port.onMessage.addListener(msg => {
-    console.log('RECEIVED', msg);
-  })
+  if (import.meta.env.MODE !== "development") { //because it fails when i npm run dev
+    const port = chrome.runtime.connectNative('local.unlimitedlyfes.ytdlp_extension')
+    port.onMessage.addListener(msg => {
+      console.log('RECEIVED', msg);
+    })
+  }
 
-  //download options picked
+
+  //Initialize options picked
   const [options, setOptions] = useState({
     url: "",
     type: "Video",
+    timeRangeStart: "",
+    timeRangeEnd: "",
     format: "Video",
     res: ""
   })
@@ -26,18 +31,30 @@ function App() {
     }))
   }
 
+  function displayTimeRangePicker(){
+    const isDisabled = options.type !== 'Video';
+    return (
+      <tr>
+        <th className = {isDisabled ? 'disabled' : ''}>Timestamp</th>
+        <td><input name="timeRangeStart" type='text' placeholder='hh:mm:ss' className='timeRange' disabled={isDisabled}/>
+            - <input name="timeRangeEnd" type='text' placeholder='hh:mm:ss' className='timeRange' disabled={isDisabled}/>
+        </td>
+      </tr>
+    )
+  }
+
 
   //Display video picked based on pickedType (video or playlist)
   function displayVideoPicker(){
     console.log(options.type);
-    if(options.type === 'Playlist'){
-      return (
-        <tr>
-          <th>Video #</th>
-          <td><input name="videoNumbers" type='text' placeholder='1,3-8,19' className='videoPicker'/></td>
-        </tr>
-      )}
-    }
+    const isDisabled = options.type !== 'Playlist';
+    return (
+      <tr>
+        <th className = {isDisabled ? 'disabled' : ''}>Video #</th>
+        <td><input name="videoNumbers" type='text' placeholder='1,3-8,19' className='videoPicker' disabled={isDisabled}/></td>
+      </tr>
+    )
+  }
 
   //Handles native messaging
   function sendToApp(args){
@@ -70,7 +87,6 @@ function App() {
 
   // Check button pressed:
   function checkURL(){
-    console.log("Checking URL: " + options.url.includes("com/playlist"))
     if(options.url.match("com/playlist")){
       setObjectState(setOptions, "type", "Playlist")
     }
@@ -95,6 +111,7 @@ function App() {
               <button type="button" className='checkURL' onClick={checkURL}>✔️</button>
             </td>
           </tr>
+            {displayTimeRangePicker()}
             {displayVideoPicker()}
           <tr>
             <th>Format</th>
@@ -102,7 +119,7 @@ function App() {
           </tr>
           <tr>
             <th>Res</th>
-            <td><Picker options = {['144p', '360p']} name="res" evenSpacing={true} setState={v => setObjectState(setOptions, "res", v)}/></td>
+            <td><Picker options = {['144p', '360p', '480p']} name="res" evenSpacing={true} setState={v => setObjectState(setOptions, "res", v)}/></td>
           </tr>
           <tr>
             <td colSpan={2} className = 'download-button-td'>

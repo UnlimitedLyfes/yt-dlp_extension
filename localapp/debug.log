@@ -1,25 +1,1 @@
-CURRENT PROCESS PID: 60004
-Message: YTDLP https://www.youtube.com/watch?v=zpiv39ELDjk
-Executing command: yt-dlp -P C:\Users\kurt\Downloads https://www.youtube.com/watch?v=zpiv39ELDjk
-stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=zpiv39ELDjk
-
-stdout: [youtube] zpiv39ELDjk: Downloading webpage
-
-stdout: [youtube] zpiv39ELDjk: Downloading tv client config
-
-stdout: [youtube] zpiv39ELDjk: Downloading tv player API JSON
-
-stdout: [youtube] zpiv39ELDjk: Downloading ios player API JSON
-
-stdout: [youtube] zpiv39ELDjk: Downloading m3u8 information
-
-stderr: WARNING: ffmpeg not found. The downloaded format may not be the best available. Installing ffmpeg is strongly recommended: https://github.com/yt-dlp/yt-dlp#dependencies
-
-stdout: [info] zpiv39ELDjk: Downloading 1 format(s): 18
-
-stdout: [download] C:\Users\kurt\Downloads\MAURICIO I CAN'T MOVE IT MOVE IT ANYMORE [zpiv39ELDjk].mp4 has already been downloaded
-
-stdout: [download] 100% of  127.96KiB
-stdout: 
-
-child process exited with code 0
+CURRENT PROCESS PID: 10736

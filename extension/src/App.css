@@ -69,3 +69,7 @@ input[type="url"]{
 .failsafeButton:hover{
   text-decoration: underline;
 }
+
+.disabled{
+  color:rgb(149, 140, 149)
+}
