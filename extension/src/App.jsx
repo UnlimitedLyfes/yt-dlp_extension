@@ -36,8 +36,8 @@ function App() {
     return (
       <tr>
         <th className = {isDisabled ? 'disabled' : ''}>Timestamp</th>
-        <td><input name="timeRangeStart" type='text' placeholder='hh:mm:ss' className='timeRange' disabled={isDisabled}/>
-            - <input name="timeRangeEnd" type='text' placeholder='hh:mm:ss' className='timeRange' disabled={isDisabled}/>
+        <td><input name="timeRangeStart" type='text' placeholder='hh:mm:ss' className='timeRange' value={options.timeRangeStart} disabled={isDisabled}/>
+            &nbsp;- <input name="timeRangeEnd" type='text' placeholder='hh:mm:ss' className='timeRange' value={options.timeRangeEnd} disabled={isDisabled}/>
         </td>
       </tr>
     )

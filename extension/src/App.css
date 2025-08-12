@@ -73,3 +73,7 @@ input[type="url"]{
 .disabled{
   color:rgb(149, 140, 149)
 }
+
+.timeRange{
+  width: 75px;
+}
