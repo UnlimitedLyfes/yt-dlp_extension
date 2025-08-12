@@ -1,1 +1,4 @@
-CURRENT PROCESS PID: 23172
+CURRENT PROCESS PID: 18536
+Message: REQUEST --print "%(title)s" --no-warnings https://www.youtube.com/watch?v=zpiv39ELDjk
+Executing Command: yt-dlp --print "%(title)s" --no-warnings https://www.youtube.com/watch?v=zpiv39ELDjk
+SENDING TO EXTENSION: {"type":"REQUEST_RESPONSE","message":{"type":"Buffer","data":[77,65,85,82,73,67,73,79,32,73,32,67,65,78,39,84,32,77,79,86,69,32,73,84,32,77,79,86,69,32,73,84,32,65,78,89,77,79,82,69,10]}}

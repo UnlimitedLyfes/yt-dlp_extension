@@ -5,12 +5,10 @@ import './App.css'
 
 function App() {
   //Receiving messages
-  if (import.meta.env.MODE !== "development") { //because it fails when i npm run dev
-    const port = chrome.runtime.connectNative('local.unlimitedlyfes.ytdlp_extension')
-    port.onMessage.addListener(msg => {
-      console.log('RECEIVED', msg);
-    })
-  }
+  const port = chrome.runtime.connectNative('local.unlimitedlyfes.ytdlp_extension')
+  port.onMessage.addListener(msg => {
+    console.log('RECEIVED', msg);
+  })
 
 
   //Initialize options picked
@@ -57,9 +55,9 @@ function App() {
   }
 
   //Handles native messaging
-  function sendToApp(args){
-    console.log("Sending", args);
-    port.postMessage({ messageArray: args });
+  function sendToApp(argsArray){
+    console.log("Sending", argsArray);
+    port.postMessage({ messageArray: argsArray });
   }
 
   //When Download is clicked turn form into string arguments
@@ -87,6 +85,7 @@ function App() {
 
   // Check button pressed:
   function checkURL(){
+    sendToApp(["REQUEST", "--print", "\"%(title)s\"", "--no-warnings", options.url]);
     if(options.url.match("com/playlist")){
       setObjectState(setOptions, "type", "Playlist")
     }

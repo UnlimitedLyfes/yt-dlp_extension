@@ -66,7 +66,7 @@ function handleMessage(messageObj) {
   const args = messageObj.messageArray.slice(1); // take only index 1+
   switch(command){
     case 'YTDLP':
-      handleYTDLP(args)
+      handleYTDLPDownload(args)
       sendMessage({ type: 'DOWNLOAD_STARTED', message: args });
       return;
 
@@ -74,6 +74,11 @@ function handleMessage(messageObj) {
       console.log("KILLING CHILDREN");
       killAllChildren();
       sendMessage({ type: 'KILL', message: "Killed all children"});
+      return;
+
+    case 'REQUEST':
+      const message = handleYTDLPRequest(args);      
+      sendMessage({ type: 'REQUEST_RESPONSE', message: message })
       return;
 
     default:
@@ -84,6 +89,7 @@ function handleMessage(messageObj) {
 
 function sendMessage(msg) {
   const response = Buffer.from(JSON.stringify(msg), "utf-8");
+  console.log("SENDING TO EXTENSION: " + response);
 
   var header = Buffer.alloc(4);
   header.writeUInt32LE(response.length, 0);
@@ -92,12 +98,18 @@ function sendMessage(msg) {
   process.stdout.write(response);
 }
 
-function handleYTDLP(ytdlpArguments){
+function handleYTDLPDownload(ytdlpArguments){
   const defaultDownloadsPath = path.join(os.homedir(), "Downloads");
   if (ytdlpArguments[0] !== "-P") // use default downloads path if no path provided
   ytdlpArguments.splice(0, 0, "-P", defaultDownloadsPath);
   console.log("Executing command: " + "yt-dlp " + ytdlpArguments.join(" "));
-  executeCommand("yt-dlp", ytdlpArguments);
+  executeDownload("yt-dlp", ytdlpArguments);
+}
+
+function handleYTDLPRequest(args){
+  console.log("Executing Command: " + "yt-dlp " + args.join(" "));
+  const message = execSync('yt-dlp ' + args.join(" "));
+  return message;
 }
 
 function killAllChildren() {
@@ -124,7 +136,7 @@ function killAllChildren() {
 
 
 
-function executeCommand(command, arguments) {
+function executeDownload(command, arguments) {
   const thisProcess = spawn(command, arguments)
 
   addToProcessesFile(thisProcess.pid);
