@@ -109,7 +109,7 @@ function handleYTDLPDownload(ytdlpArguments){
 function handleYTDLPRequest(args){
   console.log("Executing Command: " + "yt-dlp " + args.join(" "));
   const message = execSync('yt-dlp ' + args.join(" "));
-  return message;
+  return message.toString();
 }
 
 function killAllChildren() {

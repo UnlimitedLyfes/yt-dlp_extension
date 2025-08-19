@@ -10,7 +10,6 @@ function App() {
     console.log('RECEIVED', msg);
   })
 
-
   //Initialize options picked
   const [options, setOptions] = useState({
     url: "",
@@ -41,7 +40,6 @@ function App() {
     )
   }
 
-
   //Display video picked based on pickedType (video or playlist)
   function displayVideoPicker(){
     console.log(options.type);
@@ -52,6 +50,19 @@ function App() {
         <td><input name="videoNumbers" type='text' placeholder='1,3-8,19' className='videoPicker' disabled={isDisabled}/></td>
       </tr>
     )
+  }
+
+  function displayResolutionPicker(){
+    if(options.format === 'Video'){
+      const optionsArray = ['144p', '360p', '1080p']
+      return(
+        <tr>
+          <th>Res</th>
+          <td><Picker options = {['BEST'].concat(optionsArray)} name="res" evenSpacing={true} setState={v => setObjectState(setOptions, "res", v)}/></td>
+        </tr>
+      )
+    }
+    
   }
 
   //Handles native messaging
@@ -74,7 +85,10 @@ function App() {
     messageArray.push("YTDLP") //To signify a ytdlp command
     switch(options.format){
       case "Video":
-        
+        if(options.res === 'BEST')
+          messageArray.push("-f", 'bv')
+        else
+          messageArray.push("-S", `res:${options.res.slice(0,-1)}`)
         break;
       case "Audio":
         messageArray.push("-f", "ba")
@@ -85,7 +99,7 @@ function App() {
 
   // Check button pressed:
   function checkURL(){
-    sendToApp(["REQUEST", "--print", "\"%(title)s\"", "--no-warnings", options.url]);
+    //sendToApp(["REQUEST", "--print", "\"%(title)s\"", "--no-warnings", options.url]);
     if(options.url.match("com/playlist")){
       setObjectState(setOptions, "type", "Playlist")
     }
@@ -106,20 +120,17 @@ function App() {
           <tr>
             <th>URL</th>
             <td className='urlTd'>
-              <input name="url" type="url" placeholder='https://...' onBlur={e => { setObjectState(setOptions, "url", e.target.value) }}/>
+              <input name="url" type="url" placeholder='https://...' onChange={e => { setObjectState(setOptions, "url", e.target.value); checkURL() }}/>
               <button type="button" className='checkURL' onClick={checkURL}>✔️</button>
             </td>
           </tr>
-            {displayTimeRangePicker()}
-            {displayVideoPicker()}
+          {displayTimeRangePicker()}
+          {displayVideoPicker()}
           <tr>
             <th>Format</th>
             <td><Picker options = {['Video', 'Audio']} name="format" evenSpacing={true} setState={v => setObjectState(setOptions, "format", v)}/></td>
           </tr>
-          <tr>
-            <th>Res</th>
-            <td><Picker options = {['144p', '360p', '480p']} name="res" evenSpacing={true} setState={v => setObjectState(setOptions, "res", v)}/></td>
-          </tr>
+          {displayResolutionPicker()}
           <tr>
             <td colSpan={2} className = 'download-button-td'>
               <button type="submit">Download!</button>
