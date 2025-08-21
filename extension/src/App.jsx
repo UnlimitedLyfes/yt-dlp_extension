@@ -1,6 +1,6 @@
 /*global chrome*/
 import Picker from './Picker/Picker.jsx'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
@@ -27,6 +27,15 @@ function App() {
       [key]: newValue
     }))
   }
+
+  useEffect(() => {
+    (async () => {
+      // current tab URL to URL field
+      const [tab] = await chrome.tabs.query({active: true, lastFocusedWindow: true});
+      if(tab.url.includes("youtube.com/watch") || tab.url.includes("youtube.com/playlist"))
+      setObjectState(setOptions, "url", tab.url);
+    })();
+  }, [])
 
   function displayTimeRangePicker(){
     const isDisabled = options.type !== 'Video';
@@ -120,7 +129,7 @@ function App() {
           <tr>
             <th>URL</th>
             <td className='urlTd'>
-              <input name="url" type="url" placeholder='https://...' onChange={e => { setObjectState(setOptions, "url", e.target.value); checkURL() }}/>
+              <input name="url" type="url" value={options.url} placeholder='https://...' onChange={e => { setObjectState(setOptions, "url", e.target.value); checkURL() }}/>
               <button type="button" className='checkURL' onClick={checkURL}>✔️</button>
             </td>
           </tr>

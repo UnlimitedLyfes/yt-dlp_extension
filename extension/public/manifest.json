@@ -6,6 +6,6 @@
     "action": {
       "default_popup": "index.html"
     },
-    "permissions": ["nativeMessaging"],
+    "permissions": ["nativeMessaging", "activeTab"],
     "host_permissions": ["<all_urls>"]
   }
