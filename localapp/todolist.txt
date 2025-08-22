@@ -3,8 +3,14 @@
       one separate process for reading and writing, or have a shared lock, or make extension instances connect to 
       an already running instance of the local app, if available.
 
-1.5 Make host exit when its done or smth 
-2. OnConnect, send current download data (0 of 1)
-3. List formats and parse and send to extension
-4. Get video title and thumbnail (optional)
-5. Options which includes download location
+
+
+- FFMPEG is installed and is not installed message and scanning when popup opens
+- Disabled input instead of disappearing
+- OnConnect, send current download data (0 of 1)
+- List formats and parse and send to extension
+- Get video title and thumbnail (optional)
+- Options which includes download location
+- Optimize times when ffmpeg does not need to be used (no cutting, no converting)
+- Customizable download options where they can add switches and have corresponding command line command
+- output renaming gives alot of stderr balakajan

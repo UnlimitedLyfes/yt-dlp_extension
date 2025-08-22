@@ -53,8 +53,8 @@ function App() {
     return (
       <tr>
         <th className = {isDisabled ? 'disabled' : ''}>Timestamp</th>
-        <td><input name="timeRangeStart" type='text' placeholder='hh:mm:ss' className='timeRange' value={options.timeRangeStart} disabled={isDisabled}/>
-            &nbsp;- <input name="timeRangeEnd" type='text' placeholder='hh:mm:ss' className='timeRange' value={options.timeRangeEnd} disabled={isDisabled}/>
+        <td><input name="timeRangeStart" type='text' placeholder='hh:mm:ss' className='timeRange' value={options.timeRangeStart} onChange={e => setObjectState(setOptions, "timeRangeStart", e.target.value)} disabled={isDisabled}/>
+            &nbsp;- <input name="timeRangeEnd" type='text' placeholder='hh:mm:ss' className='timeRange' value={options.timeRangeEnd} onChange={e => setObjectState(setOptions, "timeRangeEnd", e.target.value)} disabled={isDisabled}/>
         </td>
       </tr>
     )
@@ -103,6 +103,12 @@ function App() {
    //const downloadLocation; //For later, but the localapp has default: downloads folder
     const messageArray = [];
     messageArray.push("YTDLP") //To signify a ytdlp command
+
+    //timeRange
+    const secondsStart = hmsToSecondsOnly(options.timeRangeStart)
+    const secondsEnd = hmsToSecondsOnly(options.timeRangeEnd);
+    messageArray.push("--download-sections", `*${secondsStart}-${secondsEnd}`, '--force-keyframes-at-cuts')
+
     switch(options.format){
       case "Video":
         if(options.res === 'BEST')
@@ -111,10 +117,27 @@ function App() {
           messageArray.push("-S", `res:${options.res.slice(0,-1)}`)
         break;
       case "Audio":
-        messageArray.push("-f", "ba")
+        messageArray.push("-f", "ba", '-x', '--audio-format', 'mp3')
     }
+
+    //filename output
+    messageArray.push("-o", "%(title)s %(epoch)s.%(ext)s")
+
+    //url
     messageArray.push(options.url);
     return messageArray;
+  }
+
+  function hmsToSecondsOnly(str) {
+    var p = str.split(':'),
+        s = 0, m = 1;
+
+    while (p.length > 0) {
+        s += m * parseInt(p.pop(), 10);
+        m *= 60;
+    }
+
+    return s;
   }
 
   // Check button pressed: (url is there as an optional argument to solve late renders)

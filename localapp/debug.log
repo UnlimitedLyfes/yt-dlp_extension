@@ -1,1 +1,66 @@
-CURRENT PROCESS PID: 38000
+CURRENT PROCESS PID: 61040
+Message: YTDLP --download-sections *0-5 --force-keyframes-at-cuts -f ba -x --audio-format mp3 -o %(title)s %(epoch)s.%(ext)s https://www.youtube.com/watch?v=NcV8KM01BgU
+Executing command: yt-dlp -P C:\Users\kurt\Downloads --download-sections *0-5 --force-keyframes-at-cuts -f ba -x --audio-format mp3 -o %(title)s %(epoch)s.%(ext)s https://www.youtube.com/watch?v=NcV8KM01BgU
+SENDING TO EXTENSION: {"type":"DOWNLOAD_STARTED","message":["-P","C:\\Users\\kurt\\Downloads","--download-sections","*0-5","--force-keyframes-at-cuts","-f","ba","-x","--audio-format","mp3","-o","%(title)s %(epoch)s.%(ext)s","https://www.youtube.com/watch?v=NcV8KM01BgU"]}
+stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=NcV8KM01BgU
+
+stdout: [youtube] NcV8KM01BgU: Downloading webpage
+
+stdout: [youtube] NcV8KM01BgU: Downloading tv client config
+
+stdout: [youtube] NcV8KM01BgU: Downloading tv player API JSON
+
+stdout: [youtube] NcV8KM01BgU: Downloading ios player API JSON
+
+stdout: [youtube] NcV8KM01BgU: Downloading m3u8 information
+
+stdout: [info] Testing format 234
+
+stdout: [info] NcV8KM01BgU: Downloading 1 format(s): 234
+[info] NcV8KM01BgU: Downloading 1 time ranges: 0.0-5.0
+
+stdout: [download] Destination: C:\Users\kurt\Downloads\It�s late. You�re tired. 1755847848.mp4
+
+stderr: [hls @ 000002191ae2ab40] Opening 'https://rr1---sn-2aqu-hoaly.googlevideo.com/videoplayback/id/35c57c28cd350605/itag/234/source/youtube/expire/1755869448/ei/qByoaKTnEuCevcAPr_fV-QI/ip/112.206.110.231/requiressl/yes/ratebypass/yes/pfa/1/goi/133/sgoap/clen%3D30977080%3Bdur%3D1914.020%3Bgir%3Dyes%3Bitag%3D140%3Blmt%3D1749187263687443/rqh/1/hls_chunk_host/rr1---sn-2aqu-hoaly.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/met/1755847848,/mh/NK/mm/31,26/mn/sn-2aqu-hoaly,sn-npoeenle/ms/au,onr/mv/m/mvi/1/pl/23/rms/au,au/initcwndbps/1096250/bui/AY1jyLP7ztZ1AEU2DH6m8z7UewAMzABvVXzIjG4fTvIC0AMULQn_1AK821O7BRwws_FGUgep9kAc3lNd/spc/l3OVKcsAnE3GsOm2xzzWiv7SOTY94094u6Fuii-bpItT6fWN_hVj2xthIUCa1hYd/vprv/1/playlist_type/DVR/txp/5432534/mt/1755847506/fvip/5/keepalive/yes/fexp/51552689,51565115,51565681,51580968/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,pfa,goi,sgoap,rqh,xpc,bui,spc,vprv,playlist_type/sig/AJfQdSswRQIgFx2EPpUJO4wphKq1ztF2Zq1H74eR2s0APUr6WNJI2D0CIQC2PNk1__s-zSR9BdRPVB1Ed3oCVAlL8SP3g61vK3VT_A%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms,initcwndbps/lsig/APaTxxMwRQIhAKfgXkYRZdzrgT5fMakxeoa4prPzwGNjR5Ug_4bvwYU2AiB1p9ptSvLuZdZ5OdvHwLYDitaMTiSrHvxrrypali8kyQ%3D%3D/playlist/index.m3u8/begin/0/len/5000/goap/slices%3D0-165126/gosq/0/file/seg.ts' for reading
+
+stderr:     Last messag
+stderr: e repeated 1 times
+Input #0, hls, from 'https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1755869448/ei/qByoaKTnEuCevcAPr_fV-QI/ip/112.206.110.231/id/35c57c28cd350605/itag/234/source/youtube/requiressl/yes/ratebypass/yes/pfa/1/goi/133/sgoap/clen%3D30977080%3Bdur%3D1914.020%3Bgir%3Dyes%3Bitag%3D140%3Blmt%3D1749187263687443/rqh/1/hls_chunk_host/rr1---sn-2aqu-hoaly.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/met/1755847848,/mh/NK/mm/31,26/mn/sn-2aqu-hoaly,sn-npoeenle/ms/au,onr/mv/m/mvi/1/pl/23/rms/au,au/initcwndbps/1096250/bui/AY1jyLP7ztZ1AEU2DH6m8z7UewAMzABvVXzIjG4fTvIC0AMULQn_1AK821O7BRwws_FGUgep9kAc3lNd/spc/l3OVKcsAnE3GsOm2xzzWiv7SOTY94094u6Fuii-bpItT6fWN_hVj2xthIUCa1hYd/vprv/1/playlist_type/DVR/dover/13/txp/5432534/mt/1755847506/fvip/5/short_key/1/keepalive/yes/fexp/51552689,51565115,51565681,51580968/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,pfa,goi,sgoap,rqh,xpc,bui,spc,vprv,playlist_type/sig/AJfQdSswRQIgFx2EPpUJO4wphKq1ztF2Zq1H74eR2s0APUr6WNJI2D0CIQC2PNk1__s-zSR9BdRPVB1Ed3oCVAlL8SP3g61vK3VT_A%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms,initcwndbps/lsig/APaTxxMwRQIhAKfgXkYRZdzrgT5fMakxeoa4prPzwGNjR5Ug_4bvwYU2AiB1p9ptSvLuZdZ5OdvHwLYDitaMTiSrHvxrrypali8kyQ%3D%3D/playlist/index.m3u8':
+  Duration: 00:31:53.96, start: 0.000000, bitrate: 1 kb/s
+  Program 0 
+    Metadata:
+      variant_bitrate : 0
+  Stream #0:0: Audio: aac (LC), 44100 Hz, stereo, fltp, 133 kb/s
+    Metadata:
+      variant_bitrate : 0
+      id3v2_priv.com.apple.streaming.transportStreamTimestamp: \x00\x00\x00\x00\x00\x00\x00\x00
+
+stderr: Stream mapping:
+  Stream #0:0 -> #0:0 (aac (native) -> aac (native))
+
+stderr: Press [q] to stop, [?] for help
+
+stderr: Output #0, mp4, to 'file:C:\Users\kurt\Downloads\It’s late. You’re tired. 1755847848.mp4.part':
+  Metadata:
+    encoder         : Lavf62.4.100
+
+stderr:   Stream #0:0: Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc62.12.100 aac
+      variant_bitrate : 0
+      id3v2_priv.com.apple.streaming.transportStreamTimestamp: \x00\x00\x00\x00\x00\x00\x00\x00
+
+stderr: [https @ 000002191aeb8cc0] Opening 'https://rr1---sn-2aqu-hoaly.googlevideo.com/videoplayback/id/35c57c28cd350605/itag/234/source/youtube/expire/1755869448/ei/qByoaKTnEuCevcAPr_fV-QI/ip/112.206.110.231/requiressl/yes/ratebypass/yes/pfa/1/goi/133/sgoap/clen%3D30977080%3Bdur%3D1914.020%3Bgir%3Dyes%3Bitag%3D140%3Blmt%3D1749187263687443/rqh/1/hls_chunk_host/rr1---sn-2aqu-hoaly.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/met/1755847848,/mh/NK/mm/31,26/mn/sn-2aqu-hoaly,sn-npoeenle/ms/au,onr/mv/m/mvi/1/pl/23/rms/au,au/initcwndbps/1096250/bui/AY1jyLP7ztZ1AEU2DH6m8z7UewAMzABvVXzIjG4fTvIC0AMULQn_1AK821O7BRwws_FGUgep9kAc3lNd/spc/l3OVKcsAnE3GsOm2xzzWiv7SOTY94094u6Fuii-bpItT6fWN_hVj2xthIUCa1hYd/vprv/1/playlist_type/DVR/txp/5432534/mt/1755847506/fvip/5/keepalive/yes/fexp/51552689,51565115,51565681,51580968/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,pfa,goi,sgoap,rqh,xpc,bui,spc,vprv,playlist_type/sig/AJfQdSswRQIgFx2EPpUJO4wphKq1ztF2Zq1H74eR2s0APUr6WNJI2D0CIQC2PNk1__s-zSR9BdRPVB1Ed3oCVAlL8SP3g61vK3VT_A%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms,initcwndbps/lsig/APaTxxMwRQIhAKfgXkYRZdzrgT5fMakxeoa4prPzwGNjR5Ug_4bvwYU2AiB1p9ptSvLuZdZ5OdvHwLYDitaMTiSrHvxrrypali8kyQ%3D%3D/playlist/index.m3u8/begin/12000/len/7000/goap/slices%3D0-722,165127-326510/gosq/2/file/seg.ts' for reading
+
+stderr: [out#0/mp4 @ 000002191c868040] video:0KiB audio:82KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.024863%
+size=      83KiB time=00:00:05.00 bitrate= 136.6kbits/s speed=48.4x elapsed=0:00:00.10    
+[aac @ 000002191c886f80] Qavg: 1167.994
+
+stdout: [download] 100% of   83.35KiB in 00:00:00 at 104.52KiB/s
+stdout: 
+
+stdout: [ExtractAudio] Destination: C:\Users\kurt\Downloads\It�s late. You�re tired. 1755847848.mp3
+
+stdout: Deleting original file C:\Users\kurt\Downloads\It�s late. You�re tired. 1755847848.mp4 (pass -k to keep)
+
+child process exited with code 0
