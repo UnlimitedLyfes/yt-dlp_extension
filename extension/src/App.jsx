@@ -105,10 +105,11 @@ function App() {
     messageArray.push("YTDLP") //To signify a ytdlp command
 
     //timeRange
-    const secondsStart = hmsToSecondsOnly(options.timeRangeStart)
-    const secondsEnd = hmsToSecondsOnly(options.timeRangeEnd);
-    messageArray.push("--download-sections", `*${secondsStart}-${secondsEnd}`, '--force-keyframes-at-cuts')
-
+    if(options.type === "Video"){
+      const secondsStart = hmsToSecondsOnly(options.timeRangeStart)
+      const secondsEnd = hmsToSecondsOnly(options.timeRangeEnd);
+      messageArray.push("--download-sections", `*${secondsStart}-${secondsEnd}`, '--force-keyframes-at-cuts')
+    }
     switch(options.format){
       case "Video":
         if(options.res === 'BEST')
