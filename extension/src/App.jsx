@@ -14,7 +14,7 @@ function App() {
   const [options, setOptions] = useState({
     url: "",
     type: "Video",
-    timeRangeStart: "",
+    timeRangeStart: "00:00",
     timeRangeEnd: "",
     format: "Video",
     res: ""
@@ -28,12 +28,23 @@ function App() {
     }))
   }
 
+
   useEffect(() => {
+    // current tab URL to URL field and duration to duration field
     (async () => {
-      // current tab URL to URL field
       const [tab] = await chrome.tabs.query({active: true, lastFocusedWindow: true});
-      if(tab.url.includes("youtube.com/watch") || tab.url.includes("youtube.com/playlist"))
-      setObjectState(setOptions, "url", tab.url);
+      if(tab.url.includes("youtube.com/watch") || tab.url.includes("youtube.com/playlist")){
+        
+        //getting video duration
+        const duration = await chrome.scripting.executeScript({
+          target: { tabId: tab.id },
+          function: ()=>{ return document.querySelector(".ytp-time-duration").innerText },
+        }).then(results => results[0].result);
+
+        setObjectState(setOptions, "url", tab.url)
+        setObjectState(setOptions, "timeRangeEnd", duration);
+        checkURL(tab.url);
+      }
     })();
   }, [])
 
@@ -106,13 +117,18 @@ function App() {
     return messageArray;
   }
 
-  // Check button pressed:
-  function checkURL(){
+  // Check button pressed: (url is there as an optional argument to solve late renders)
+  function checkURL(url){
     //sendToApp(["REQUEST", "--print", "\"%(title)s\"", "--no-warnings", options.url]);
-    if(options.url.match("com/playlist")){
+    if(url == null) 
+      url = options.url;
+    console.log(options);
+    if(url.match("com/playlist")){
+      console.log("Playlist Detected");
       setObjectState(setOptions, "type", "Playlist")
     }
     else{
+      console.log("Video Detected");
       setObjectState(setOptions, "type", "Video")
     }
   }
@@ -129,8 +145,8 @@ function App() {
           <tr>
             <th>URL</th>
             <td className='urlTd'>
-              <input name="url" type="url" value={options.url} placeholder='https://...' onChange={e => { setObjectState(setOptions, "url", e.target.value); checkURL() }}/>
-              <button type="button" className='checkURL' onClick={checkURL}>✔️</button>
+              <input name="url" type="url" value={options.url} placeholder='https://...' onChange={e => setObjectState(setOptions, "url", e.target.value) }/>
+              <button type="button" className='checkURL' onClick={() => checkURL()}>✔️</button>
             </td>
           </tr>
           {displayTimeRangePicker()}
