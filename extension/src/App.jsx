@@ -2,6 +2,7 @@
 import Picker from './Picker/Picker.jsx'
 import React, { useEffect, useState } from 'react'
 import './App.css'
+import { sendToApp, formatDownloadArguments } from './communicationUtil.js'
 
 function App() {
   //Receiving messages
@@ -16,6 +17,7 @@ function App() {
     type: "Video",
     timeRangeStart: "00:00",
     timeRangeEnd: "",
+    videoSelection: "",
     format: "Video",
     res: ""
   })
@@ -41,13 +43,46 @@ function App() {
           function: ()=>{ return document.querySelector(".ytp-time-duration").innerText },
         }).then(results => results[0].result);
 
-        setObjectState(setOptions, "url", tab.url)
+        //omit "&list" from playlist videos
+        const url = tab.url.replace(/&list.*/, "");
+
+        setObjectState(setOptions, "url", url)
         setObjectState(setOptions, "timeRangeEnd", duration);
         checkURL(tab.url);
       }
     })();
   }, [])
 
+
+  //When Download is clicked turn form into string arguments
+  function handleDownload(e){
+    e.preventDefault();
+    const messageArray = formatDownloadArguments(options)
+    sendToApp(port, messageArray);
+  }
+
+  // Check button pressed: (url is there as an optional argument to solve late renders)
+  function checkURL(url){
+    //sendToApp(["REQUEST", "--print", "\"%(title)s\"", "--no-warnings", options.url]);
+    if(url == null) 
+      url = options.url;
+    console.log(options);
+    if(url.match("com/playlist")){
+      console.log("Playlist Detected");
+      setObjectState(setOptions, "type", "Playlist")
+    }
+    else{
+      console.log("Video Detected");
+      setObjectState(setOptions, "type", "Video")
+    }
+  }
+
+  function failsafeActivate() {
+    sendToApp(port, ["KILL"]);
+  }
+  
+
+// ----------- Dynamic Display Functions ----------
   function displayTimeRangePicker(){
     const isDisabled = options.type !== 'Video';
     return (
@@ -67,7 +102,7 @@ function App() {
     return (
       <tr>
         <th className = {isDisabled ? 'disabled' : ''}>Video #</th>
-        <td><input name="videoNumbers" type='text' placeholder='1,3-8,19' className='videoPicker' disabled={isDisabled}/></td>
+        <td><input name="videoNumbers" type='text' placeholder='1,3-8,19' className='videoPicker' onChange={e => setObjectState(setOptions, "videoSelection", e.target.value)} disabled={isDisabled}/></td>
       </tr>
     )
   }
@@ -81,87 +116,10 @@ function App() {
           <td><Picker options = {['BEST'].concat(optionsArray)} name="res" evenSpacing={true} setState={v => setObjectState(setOptions, "res", v)}/></td>
         </tr>
       )
-    }
-    
+    } 
   }
 
-  //Handles native messaging
-  function sendToApp(argsArray){
-    console.log("Sending", argsArray);
-    port.postMessage({ messageArray: argsArray });
-  }
-
-  //When Download is clicked turn form into string arguments
-  function handleDownload(e){
-    e.preventDefault();
-    const messageArray = formatDownloadArguments()
-    sendToApp(messageArray);
-  }
-      
-  //combine options to one string for sending 
-  function formatDownloadArguments(){
-   //const downloadLocation; //For later, but the localapp has default: downloads folder
-    const messageArray = [];
-    messageArray.push("YTDLP") //To signify a ytdlp command
-
-    //timeRange
-    if(options.type === "Video"){
-      const secondsStart = hmsToSecondsOnly(options.timeRangeStart)
-      const secondsEnd = hmsToSecondsOnly(options.timeRangeEnd);
-      messageArray.push("--download-sections", `*${secondsStart}-${secondsEnd}`, '--force-keyframes-at-cuts')
-    }
-    switch(options.format){
-      case "Video":
-        if(options.res === 'BEST')
-          messageArray.push("-f", 'bv')
-        else
-          messageArray.push("-S", `res:${options.res.slice(0,-1)}`)
-        break;
-      case "Audio":
-        messageArray.push("-f", "ba", '-x', '--audio-format', 'mp3')
-    }
-
-    //filename output
-    messageArray.push("-o", "%(title)s %(epoch)s.%(ext)s")
-
-    //url
-    messageArray.push(options.url);
-    return messageArray;
-  }
-
-  function hmsToSecondsOnly(str) {
-    var p = str.split(':'),
-        s = 0, m = 1;
-
-    while (p.length > 0) {
-        s += m * parseInt(p.pop(), 10);
-        m *= 60;
-    }
-
-    return s;
-  }
-
-  // Check button pressed: (url is there as an optional argument to solve late renders)
-  function checkURL(url){
-    //sendToApp(["REQUEST", "--print", "\"%(title)s\"", "--no-warnings", options.url]);
-    if(url == null) 
-      url = options.url;
-    console.log(options);
-    if(url.match("com/playlist")){
-      console.log("Playlist Detected");
-      setObjectState(setOptions, "type", "Playlist")
-    }
-    else{
-      console.log("Video Detected");
-      setObjectState(setOptions, "type", "Video")
-    }
-  }
-  // To check if gonna show video# for playlists
-  
-  function failsafeActivate(){
-    sendToApp(["KILL"])
-  }
-
+// -------------- ui -------------
   return (
     <form onSubmit = {handleDownload}>
       <table>
