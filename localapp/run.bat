@@ -1,2 +1,4 @@
 @echo off
-node "E:\dHTML\2025-07-31_yt-dlp\localapp\index.js"
+setlocal
+node "%~dp0index.js"
+exit /b %ERRORLEVEL%

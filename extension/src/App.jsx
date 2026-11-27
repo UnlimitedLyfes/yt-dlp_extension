@@ -1,156 +1,262 @@
-/*global chrome*/
+/* global chrome */
+import { useEffect, useRef, useState } from 'react'
 import Picker from './Picker/Picker.jsx'
-import React, { useEffect, useState } from 'react'
+import { parseYouTubeUrl, RESOLUTIONS, validateDownload, validateFolder } from './communicationUtil.js'
 import './App.css'
-import { sendToApp, formatDownloadArguments } from './communicationUtil.js'
+
+const FORMAT_OPTIONS = [
+  { value: 'video', label: 'MP4 video' },
+  { value: 'audio', label: 'MP3 audio' },
+]
+const RESOLUTION_OPTIONS = RESOLUTIONS.map(value => ({ value, label: value === 'BEST' ? 'Best' : value }))
+const ACTIVE = new Set(['starting', 'running', 'processing', 'cancelling'])
+const STATUS_LABELS = {
+  starting: 'Starting', running: 'Downloading', processing: 'Processing', cancelling: 'Cancelling',
+  cancelled: 'Cancelled', completed: 'Completed', failed: 'Failed',
+}
 
 function App() {
-  //Receiving messages
-  const port = chrome.runtime.connectNative('local.unlimitedlyfes.ytdlp_extension')
-  port.onMessage.addListener(msg => {
-    console.log('RECEIVED', msg);
-  })
-
-  //Initialize options picked
+  const port = useRef(null)
   const [options, setOptions] = useState({
-    url: "",
-    type: "Video",
-    timeRangeStart: "00:00",
-    timeRangeEnd: "",
-    videoSelection: "",
-    format: "Video",
-    res: ""
+    url: '', format: 'video', resolution: 'BEST', start: '', end: '', playlistItems: '',
   })
+  const [activeVideo, setActiveVideo] = useState(null)
+  const [folder, setFolder] = useState('')
+  const [folderInput, setFolderInput] = useState('')
+  const [preferencesReady, setPreferencesReady] = useState(false)
+  const [folderMessage, setFolderMessage] = useState('')
+  const [connection, setConnection] = useState('connecting')
+  const [connectionError, setConnectionError] = useState('')
+  const [error, setError] = useState('')
+  const [missing, setMissing] = useState(null)
+  const [jobs, setJobs] = useState([])
 
-  // Because I made Picker to accept variables with one value, not objects.
-  function setObjectState(setFunction, key, newValue){
-    setFunction(prevState => ({
-      ...prevState,
-      [key]: newValue
-    }))
-  }
-
+  const target = parseYouTubeUrl(options.url)
+  const duration = target?.url === activeVideo?.url ? activeVideo?.duration : null
 
   useEffect(() => {
-    // current tab URL to URL field and duration to duration field
-    (async () => {
-      const [tab] = await chrome.tabs.query({active: true, lastFocusedWindow: true});
-      if(tab.url.includes("youtube.com/watch") || tab.url.includes("youtube.com/playlist")){
-        
-        //getting video duration
-        const duration = await chrome.scripting.executeScript({
-          target: { tabId: tab.id },
-          function: ()=>{ return document.querySelector(".ytp-time-duration").innerText },
-        }).then(results => results[0].result);
-
-        //omit "&list" from playlist videos
-        const url = tab.url.replace(/&list.*/, "");
-
-        setObjectState(setOptions, "url", url)
-        setObjectState(setOptions, "timeRangeEnd", duration);
-        checkURL(tab.url);
+    const worker = chrome.runtime.connect({ name: 'downloads' })
+    port.current = worker
+    worker.onMessage.addListener(message => {
+      switch (message.type) {
+        case 'snapshot':
+          setConnection('connected')
+          setConnectionError('')
+          setMissing(message.missing)
+          setJobs(message.jobs)
+          break
+        case 'job':
+          setJobs(current => {
+            if (current.some(job => job.id === message.job.id)) {
+              return current.map(job => job.id === message.job.id ? message.job : job)
+            }
+            return [message.job, ...current].filter((job, index) => index < 28 || ACTIVE.has(job.status))
+          })
+          break
+        case 'disconnected':
+          setConnection('offline')
+          setConnectionError(message.error)
+          break
+        case 'error':
+          setError(message.error)
+          break
       }
-    })();
+    })
+    worker.onDisconnect.addListener(() => {
+      const reason = chrome.runtime.lastError?.message
+      port.current = null
+      setConnection('offline')
+      setConnectionError(reason || 'Reopen the popup to connect to the extension.')
+    })
+    worker.postMessage({ type: 'refresh' })
+    return () => {
+      port.current = null
+      worker.disconnect()
+    }
   }, [])
 
+  useEffect(() => {
+    let mounted = true
+    chrome.storage.local.get({ folder: '' }).then(saved => {
+      if (!mounted) return
+      const value = validateFolder(saved.folder)
+      setFolder(value)
+      setFolderInput(value)
+    }).catch(() => {
+      if (mounted) setFolderMessage('Could not read the saved folder. Using Downloads.')
+    }).finally(() => {
+      if (mounted) setPreferencesReady(true)
+    })
 
-  //When Download is clicked turn form into string arguments
-  function handleDownload(e){
-    e.preventDefault();
-    const messageArray = formatDownloadArguments(options)
-    sendToApp(port, messageArray);
-  }
+    async function readActiveTab() {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+      if (!mounted || !tab) return
 
-  // Check button pressed: (url is there as an optional argument to solve late renders)
-  function checkURL(url){
-    //sendToApp(["REQUEST", "--print", "\"%(title)s\"", "--no-warnings", options.url]);
-    if(url == null) 
-      url = options.url;
-    console.log(options);
-    if(url.match("com/playlist")){
-      console.log("Playlist Detected");
-      setObjectState(setOptions, "type", "Playlist")
+      const current = parseYouTubeUrl(tab.url)
+      if (!current) return
+      setOptions(previous => previous.url ? previous : { ...previous, url: current.url })
+      if (current.type !== 'video' || tab.id == null) return
+
+      const [result] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => document.querySelector('.ytp-time-duration')?.textContent?.trim() || null,
+      })
+      if (mounted && result?.result) setActiveVideo({ url: current.url, duration: result.result })
     }
-    else{
-      console.log("Video Detected");
-      setObjectState(setOptions, "type", "Video")
+
+    readActiveTab().catch(() => {})
+    return () => { mounted = false }
+  }, [])
+
+  function setOption(key, value) {
+    setError('')
+    setOptions(previous => ({ ...previous, [key]: value }))
+  }
+
+  function changeUrl(url) {
+    setError('')
+    setOptions(previous => {
+      const oldUrl = parseYouTubeUrl(previous.url)?.url
+      const newUrl = parseYouTubeUrl(url)?.url
+      return oldUrl === newUrl ? { ...previous, url } : { ...previous, url, start: '', end: '', playlistItems: '' }
+    })
+  }
+
+  function request(message) {
+    if (!port.current) {
+      setError('Reopen the popup to connect to the extension.')
+      return
+    }
+    try {
+      port.current.postMessage(message)
+    } catch (error) {
+      setError(error.message)
     }
   }
 
-  function failsafeActivate() {
-    sendToApp(port, ["KILL"]);
-  }
-  
-
-// ----------- Dynamic Display Functions ----------
-  function displayTimeRangePicker(){
-    const isDisabled = options.type !== 'Video';
-    return (
-      <tr>
-        <th className = {isDisabled ? 'disabled' : ''}>Timestamp</th>
-        <td><input name="timeRangeStart" type='text' placeholder='hh:mm:ss' className='timeRange' value={options.timeRangeStart} onChange={e => setObjectState(setOptions, "timeRangeStart", e.target.value)} disabled={isDisabled}/>
-            &nbsp;- <input name="timeRangeEnd" type='text' placeholder='hh:mm:ss' className='timeRange' value={options.timeRangeEnd} onChange={e => setObjectState(setOptions, "timeRangeEnd", e.target.value)} disabled={isDisabled}/>
-        </td>
-      </tr>
-    )
+  function handleDownload(event) {
+    event.preventDefault()
+    setError('')
+    const requestOptions = { ...options, folder }
+    try {
+      validateDownload(requestOptions)
+      request({ type: 'download', options: requestOptions })
+    } catch (error) {
+      setError(error.message)
+    }
   }
 
-  //Display video picked based on pickedType (video or playlist)
-  function displayVideoPicker(){
-    console.log(options.type);
-    const isDisabled = options.type !== 'Playlist';
-    return (
-      <tr>
-        <th className = {isDisabled ? 'disabled' : ''}>Video #</th>
-        <td><input name="videoNumbers" type='text' placeholder='1,3-8,19' className='videoPicker' onChange={e => setObjectState(setOptions, "videoSelection", e.target.value)} disabled={isDisabled}/></td>
-      </tr>
-    )
+  async function saveFolder(event) {
+    event.preventDefault()
+    try {
+      const value = validateFolder(folderInput)
+      await chrome.storage.local.set({ folder: value })
+      setFolder(value)
+      setFolderInput(value)
+      setFolderMessage(value ? 'Download folder saved.' : 'Using the default Downloads folder.')
+    } catch (error) {
+      setFolderMessage(error.message)
+    }
   }
 
-  function displayResolutionPicker(){
-    if(options.format === 'Video'){
-      const optionsArray = ['144p', '360p', '1080p']
-      return(
-        <tr>
-          <th>Res</th>
-          <td><Picker options = {['BEST'].concat(optionsArray)} name="res" evenSpacing={true} setState={v => setObjectState(setOptions, "res", v)}/></td>
-        </tr>
-      )
-    } 
-  }
+  const ready = connection === 'connected' && missing?.length === 0
+  const helperMessage = connection === 'connecting' ? 'Connecting to the Windows helper…'
+    : connection === 'offline' ? 'Windows helper unavailable. ' + connectionError
+    : missing === null ? 'Checking for yt-dlp, FFmpeg and ffprobe…'
+    : missing.length ? 'Missing from PATH: ' + missing.join(', ') + '. Install them and restart Chrome.'
+    : ''
 
-// -------------- ui -------------
   return (
-    <form onSubmit = {handleDownload}>
-      <table>
-        <tbody>
-          <tr>
-            <th>URL</th>
-            <td className='urlTd'>
-              <input name="url" type="url" value={options.url} placeholder='https://...' onChange={e => setObjectState(setOptions, "url", e.target.value) }/>
-              <button type="button" className='checkURL' onClick={() => checkURL()}>✔️</button>
-            </td>
-          </tr>
-          {displayTimeRangePicker()}
-          {displayVideoPicker()}
-          <tr>
-            <th>Format</th>
-            <td><Picker options = {['Video', 'Audio']} name="format" evenSpacing={true} setState={v => setObjectState(setOptions, "format", v)}/></td>
-          </tr>
-          {displayResolutionPicker()}
-          <tr>
-            <td colSpan={2} className = 'download-button-td'>
-              <button type="submit">Download!</button>
-            </td>
-          </tr>
-          <tr className="failsafeButton-tr">
-            <td colSpan={2}>
-              <button type='button' className="failsafeButton" onClick={failsafeActivate}>Stop all downloads</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </form>
+    <main>
+      {helperMessage && <div className="helper" role="status">
+        <p>{helperMessage}</p>
+        {(connection === 'offline' || missing?.length > 0) && (
+          <button type="button" onClick={() => {
+            setError('')
+            request({ type: connection === 'offline' ? 'refresh' : 'retry-dependencies' })
+          }}>Check again</button>
+        )}
+      </div>}
+
+      <form className="download-form" onSubmit={handleDownload}>
+        <label htmlFor="url">YouTube URL</label>
+        <input id="url" type="url" value={options.url} placeholder="https://www.youtube.com/…" required
+          onChange={event => changeUrl(event.target.value)} />
+
+        {target?.type === 'playlist' && <label className="form-row">
+          <span>Playlist items</span>
+          <input value={options.playlistItems} placeholder="All items, or 1,3-8"
+            onChange={event => setOption('playlistItems', event.target.value)} />
+        </label>}
+
+        {target?.type === 'video' && <fieldset>
+          <legend>Trim <span className="hint">(optional)</span></legend>
+          <div className="trim">
+            <label>From <input value={options.start} placeholder="00:00"
+              onChange={event => setOption('start', event.target.value)} /></label>
+            <label>To <input value={options.end} placeholder={duration || 'End'}
+              onChange={event => setOption('end', event.target.value)} /></label>
+          </div>
+        </fieldset>}
+
+        <fieldset>
+          <legend>Format</legend>
+          <Picker options={FORMAT_OPTIONS} name="format" value={options.format}
+            evenSpacing onChange={value => setOption('format', value)} />
+        </fieldset>
+
+        {options.format === 'video' && <fieldset>
+          <legend>Resolution</legend>
+          <Picker options={RESOLUTION_OPTIONS} name="resolution" value={options.resolution}
+            evenSpacing onChange={value => setOption('resolution', value)} />
+        </fieldset>}
+
+        <button className="download-button" type="submit" disabled={!ready || !preferencesReady}>Download</button>
+        {error && <p className="error" role="alert">{error}</p>}
+      </form>
+
+      <details>
+        <summary>Download folder</summary>
+        <form className="folder-form" onSubmit={saveFolder}>
+          <label htmlFor="folder">Windows folder path</label>
+          <div className="folder-controls">
+            <input id="folder" value={folderInput} placeholder="Default Downloads folder"
+              onChange={event => { setFolderInput(event.target.value); setFolderMessage('') }} />
+            <button type="submit" disabled={!preferencesReady}>Save</button>
+          </div>
+          {folderMessage && <p role="status">{folderMessage}</p>}
+        </form>
+      </details>
+
+      {jobs.length > 0 && <section className="jobs" aria-labelledby="jobs-title">
+        <div className="job-heading">
+          <h2 id="jobs-title">Downloads</h2>
+          {jobs.some(job => ACTIVE.has(job.status)) && (
+            <button type="button" disabled={!ready} onClick={() => request({ type: 'cancel-all' })}>Stop all</button>
+          )}
+        </div>
+        <ul>
+          {jobs.map(job => (
+            <li key={job.id}>
+              <div className="job-heading">
+                <strong>{job.format === 'video' ? 'MP4' : 'MP3'} · {
+                  connection === 'offline' && ACTIVE.has(job.status) ? 'Status unavailable' : STATUS_LABELS[job.status]
+                }</strong>
+                {['running', 'processing'].includes(job.status) && (
+                  <button type="button" disabled={!ready} onClick={() => request({ type: 'cancel', id: job.id })}>Cancel</button>
+                )}
+              </div>
+              <small className="job-path">{job.url}</small>
+              {job.status === 'running' && connection === 'connected' && (
+                <progress max="100" value={job.progress} aria-label="Current file download progress" />
+              )}
+              {job.output && <small className="job-path">{job.files > 1 ? job.files + ' files. Latest: ' : ''}{job.output}</small>}
+              {job.error && <p className="error">{job.error}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>}
+    </main>
   )
 }
 

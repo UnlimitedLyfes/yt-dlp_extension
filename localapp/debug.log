@@ -1,530 +1,0 @@
-CURRENT PROCESS PID: 57872
-Message: YTDLP -I 1,3 -f ba -x --audio-format mp3 -o %(title)s %(epoch)s.%(ext)s https://www.youtube.com/playlist?list=PLQEUP43es4QiLvdtzle_0PluctIXyCznH
-Executing command: yt-dlp -P C:\Users\kurt\Downloads -I 1,3 -f ba -x --audio-format mp3 -o %(title)s %(epoch)s.%(ext)s https://www.youtube.com/playlist?list=PLQEUP43es4QiLvdtzle_0PluctIXyCznH
-SENDING TO EXTENSION: {"type":"DOWNLOAD_STARTED","message":["-P","C:\\Users\\kurt\\Downloads","-I","1,3","-f","ba","-x","--audio-format","mp3","-o","%(title)s %(epoch)s.%(ext)s","https://www.youtube.com/playlist?list=PLQEUP43es4QiLvdtzle_0PluctIXyCznH"]}
-stdout: [youtube:tab] Extracting URL: https://www.youtube.com/playlist?list=PLQEUP43es4QiLvdtzle_0PluctIXyCznH
-
-stdout: [youtube:tab] PLQEUP43es4QiLvdtzle_0PluctIXyCznH: Downloading webpage
-
-stderr: WARNING: [youtube:tab] YouTube said: INFO - 2 unavailable videos are hidden
-
-stdout: [youtube:tab] PLQEUP43es4QiLvdtzle_0PluctIXyCznH: Redownloading playlist API JSON with unavailable videos
-
-stdout: [download] Downloading playlist: stereo mix
-
-stdout: [youtube:tab] Playlist stereo mix: Downloading 2 items of 48
-
-stdout: [download] Downloading item 1 of 2
-
-stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=Iq7gRSW2GD0
-
-stdout: [youtube] Iq7gRSW2GD0: Downloading webpage
-
-stdout: [youtube] Iq7gRSW2GD0: Downloading tv client config
-
-stdout: [youtube] Iq7gRSW2GD0: Downloading tv player API JSON
-
-stdout: [youtube] Iq7gRSW2GD0: Downloading ios player API JSON
-
-stdout: [youtube] Iq7gRSW2GD0: Downloading m3u8 information
-
-stdout: [info] Testing format 234
-
-stdout: [info] Iq7gRSW2GD0: Downloading 1 format(s): 234
-
-stdout: [hlsnative] Downloading m3u8 manifest
-
-stdout: [hlsnative] Total fragments: 13
-[download] Destination: C:\Users\kurt\Downloads\YOUR LIFE SERVES ZERO PURPOSE!!! 1756128761.mp4
-
-stdout: [download] 100.0% of ~   1.00KiB at    1.91KiB/s ETA Unknown (frag 0/13)
-stdout: [download]  23.1% of ~  13.00KiB at    1.91KiB/s ETA Unknown (frag 0/13)
-stdout: [download]  17.9% of ~  39.00KiB at    1.91KiB/s ETA Unknown (frag 0/13)
-stdout: [download]  16.5% of ~  91.00KiB at    1.91KiB/s ETA Unknown (frag 0/13)
-stdout: [download]  15.9% of ~ 195.00KiB at    1.91KiB/s ETA Unknown (frag 0/13)
-stdout: [download]  15.6% of ~ 403.00KiB at    1.91KiB/s ETA Unknown (frag 0/13)
-stdout: [download]  10.0% of ~ 819.00KiB at    1.91KiB/s ETA Unknown (frag 0/13)
-stdout: [download]   3.8% of ~   2.07MiB at    1.91KiB/s ETA Unknown (frag 1/13)
-stdout: [download]  15.6% of ~ 530.19KiB at   70.14KiB/s ETA Unknown (frag 1/13)
-stdout: [download]  15.8% of ~ 536.69KiB at   70.14KiB/s ETA Unknown (frag 1/13)
-stdout: [download]  16.1% of ~ 549.69KiB at   70.14KiB/s ETA Unknown (frag 1/13)
-stdout: [download]  16.8% of ~ 575.69KiB at   70.14KiB/s ETA Unknown (frag 1/13)
-stdout: [download]  17.9% of ~ 627.69KiB at   70.14KiB/s ETA Unknown (frag 1/13)
-stdout: [download]  19.8% of ~ 731.69KiB at   70.14KiB/s ETA Unknown (frag 1/13)
-stdout: [download]  18.4% of ~ 939.69KiB at   70.14KiB/s ETA Unknown (frag 1/13)
-stdout: [download]  10.1% of ~   1.67MiB at   70.14KiB/s ETA Unknown (frag 2/13)
-stdout: [download]  23.2% of ~ 747.48KiB at   69.41KiB/s ETA 00:08 (frag 2/13)  
-stdout: [download]  23.3% of ~ 751.81KiB at   69.41KiB/s ETA 00:08 (frag 2/13)
-stdout: [download]  23.6% of ~ 760.48KiB at   69.41KiB/s ETA 00:08 (frag 2/13)
-stdout: [download]  24.1% of ~ 777.81KiB at   69.41KiB/s ETA 00:08 (frag 2/13)
-stdout: [download]  25.0% of ~ 812.48KiB at   69.41KiB/s ETA 00:08 (frag 2/13)
-stdout: [download]  26.7% of ~ 881.81KiB at   69.41KiB/s ETA 00:08 (frag 2/13)
-stdout: [download]  27.1% of ~1020.48KiB at   69.41KiB/s ETA 00:08 (frag 2/13)
-stdout: [download]  16.8% of ~   1.61MiB at   69.41KiB/s ETA 00:08 (frag 3/13)
-stdout: [download]  30.9% of ~ 898.86KiB at   68.93KiB/s ETA 00:08 (frag 3/13)
-stdout: [download]  31.0% of ~ 902.11KiB at   68.93KiB/s ETA 00:08 (frag 3/13)
-stdout: [download]  31.2% of ~ 908.61KiB at   68.93KiB/s ETA 00:08 (frag 3/13)
-stdout: [download]  31.6% of ~ 921.61KiB at   68.93KiB/s ETA 00:08 (frag 3/13)
-stdout: [download]  32.5% of ~ 947.61KiB at   68.93KiB/s ETA 00:08 (frag 3/13)
-stdout: [download]  34.0% of ~ 999.61KiB at   68.93KiB/s ETA 00:08 (frag 3/13)
-stdout: [download]  32.0% of ~   1.08MiB at   68.93KiB/s ETA 00:08 (frag 3/13)
-stdout: [download]  25.3% of ~   1.36MiB at   68.93KiB/s ETA 00:08 (frag 4/13)
-stdout: [download]  38.6% of ~ 917.90KiB at  110.16KiB/s ETA 00:07 (frag 4/13)
-stdout: [download]  38.7% of ~ 920.50KiB at  110.16KiB/s ETA 00:07 (frag 4/13)
-stdout: [download]  38.9% of ~ 925.70KiB at  110.16KiB/s ETA 00:07 (frag 4/13)
-stdout: [download]  39.3% of ~ 936.10KiB at  110.16KiB/s ETA 00:07 (frag 4/13)
-stdout: [download]  40.1% of ~ 956.90KiB at  110.16KiB/s ETA 00:07 (frag 4/13)
-stdout: [download]  41.7% of ~ 998.50KiB at  110.16KiB/s ETA 00:07 (frag 4/13)
-stdout: [download]  41.5% of ~   1.06MiB at  110.16KiB/s ETA 00:07 (frag 4/13)
-stdout: [download]  31.7% of ~   1.38MiB at  110.16KiB/s ETA 00:07 (frag 5/13)
-stdout: [download]  46.3% of ~ 973.27KiB at  155.27KiB/s ETA 00:07 (frag 5/13)
-stdout: [download]  46.4% of ~ 975.43KiB at  155.27KiB/s ETA 00:07 (frag 5/13)
-stdout: [download]  46.6% of ~ 979.77KiB at  155.27KiB/s ETA 00:07 (frag 5/13)
-stdout: [download]  47.0% of ~ 988.43KiB at  155.27KiB/s ETA 00:07 (frag 5/13)
-stdout: [download]  47.7% of ~1005.77KiB at  155.27KiB/s ETA 00:07 (frag 5/13)
-stdout: [download]  49.2% of ~   1.02MiB at  155.27KiB/s ETA 00:07 (frag 5/13)
-stdout: [download]  48.3% of ~   1.08MiB at  155.27KiB/s ETA 00:07 (frag 5/13)
-stdout: [download]  39.7% of ~   1.32MiB at  155.27KiB/s ETA 00:07 (frag 6/13)
-stdout: [download]  53.9% of ~ 995.35KiB at  174.54KiB/s ETA 00:06 (frag 6/13)
-stdout: [download]  54.0% of ~ 997.20KiB at  174.54KiB/s ETA 00:06 (frag 6/13)
-stdout: [download]  54.2% of ~1000.92KiB at  174.54KiB/s ETA 00:06 (frag 6/13)
-stdout: [download]  54.6% of ~1008.35KiB at  174.54KiB/s ETA 00:06 (frag 6/13)
-stdout: [download]  55.4% of ~1023.20KiB at  174.54KiB/s ETA 00:06 (frag 6/13)
-stdout: [download]  56.9% of ~   1.03MiB at  174.54KiB/s ETA 00:06 (frag 6/13)
-stdout: [download]  55.1% of ~   1.09MiB at  174.54KiB/s ETA 00:06 (frag 6/13)
-stdout: [download]  47.8% of ~   1.25MiB at  174.54KiB/s ETA 00:06 (frag 7/13)
-stdout: [download]  61.6% of ~ 996.83KiB at  195.18KiB/s ETA 00:06 (frag 7/13)
-stdout: [download]  61.7% of ~ 998.45KiB at  195.18KiB/s ETA 00:06 (frag 7/13)
-stdout: [download]  61.9% of ~1001.70KiB at  195.18KiB/s ETA 00:06 (frag 7/13)
-stdout: [download]  62.3% of ~1008.20KiB at  195.18KiB/s ETA 00:06 (frag 7/13)
-stdout: [download]  63.1% of ~1021.20KiB at  195.18KiB/s ETA 00:06 (frag 7/13)
-stdout: [download]  64.6% of ~   1.02MiB at  195.18KiB/s ETA 00:06 (frag 7/13)
-stdout: [download]  62.0% of ~   1.07MiB at  195.18KiB/s ETA 00:06 (frag 7/13)
-stdout: [download]  55.9% of ~   1.19MiB at  195.18KiB/s ETA 00:06 (frag 8/13)
-stdout: [download]  69.3% of ~ 984.60KiB at  213.00KiB/s ETA 00:05 (frag 8/13)
-stdout: [download]  69.4% of ~ 986.04KiB at  213.00KiB/s ETA 00:05 (frag 8/13)
-stdout: [download]  69.6% of ~ 988.93KiB at  213.00KiB/s ETA 00:05 (frag 8/13)
-stdout: [download]  70.0% of ~ 994.71KiB at  213.00KiB/s ETA 00:05 (frag 8/13)
-stdout: [download]  70.8% of ~1006.27KiB at  213.00KiB/s ETA 00:05 (frag 8/13)
-stdout: [download]  72.3% of ~   1.01MiB at  213.00KiB/s ETA 00:05 (frag 8/13)
-stdout: [download]  73.8% of ~   1.05MiB at  213.00KiB/s ETA 00:05 (frag 8/13)
-stdout: [download]  60.7% of ~   1.28MiB at  213.00KiB/s ETA 00:05 (frag 9/13)
-stdout: [download]  77.0% of ~   1.01MiB at  195.80KiB/s ETA 00:05 (frag 9/13)
-stdout: [download]  77.1% of ~   1.01MiB at  195.80KiB/s ETA 00:05 (frag 9/13)
-stdout: [download]  77.3% of ~   1.01MiB at  195.80KiB/s ETA 00:05 (frag 9/13)
-stdout: [download]  77.7% of ~   1.02MiB at  195.80KiB/s ETA 00:05 (frag 9/13)
-stdout: [download]  78.4% of ~   1.03MiB at  195.80KiB/s ETA 00:05 (frag 9/13)
-stdout: [download]  79.9% of ~   1.05MiB at  195.80KiB/s ETA 00:05 (frag 9/13)
-stdout: [download]  77.7% of ~   1.09MiB at  195.80KiB/s ETA 00:05 (frag 9/13)
-stdout: [download]  71.1% of ~   1.19MiB at  195.80KiB/s ETA 00:05 (frag 10/13)
-stdout: [download]  84.7% of ~1021.73KiB at  188.21KiB/s ETA 00:04 (frag 10/13)
-stdout: [download]  84.8% of ~1022.91KiB at  188.21KiB/s ETA 00:04 (frag 10/13)
-stdout: [download]  85.0% of ~   1.00MiB at  188.21KiB/s ETA 00:04 (frag 10/13)
-stdout: [download]  85.4% of ~   1.01MiB at  188.21KiB/s ETA 00:04 (frag 10/13)
-stdout: [download]  86.2% of ~   1.02MiB at  188.21KiB/s ETA 00:04 (frag 10/13)
-stdout: [download]  86.2% of ~   1.03MiB at  188.21KiB/s ETA 00:04 (frag 10/13)
-stdout: [download]  80.4% of ~   1.11MiB at  188.21KiB/s ETA 00:04 (frag 11/13)
-stdout: [download]  92.4% of ~ 988.27KiB at  178.29KiB/s ETA 00:04 (frag 11/13)
-stdout: [download]  92.5% of ~ 989.36KiB at  178.29KiB/s ETA 00:04 (frag 11/13)
-stdout: [download]  92.7% of ~ 991.52KiB at  178.29KiB/s ETA 00:04 (frag 11/13)
-stdout: [download]  93.1% of ~ 995.86KiB at  178.29KiB/s ETA 00:04 (frag 11/13)
-stdout: [download]  93.9% of ~1004.52KiB at  178.29KiB/s ETA 00:04 (frag 11/13)
-stdout: [download]  95.4% of ~1021.86KiB at  178.29KiB/s ETA 00:04 (frag 11/13)
-stdout: [download]  96.8% of ~   1.03MiB at  178.29KiB/s ETA 00:04 (frag 11/13)
-stdout: [download]  83.3% of ~   1.20MiB at  178.29KiB/s ETA 00:04 (frag 12/13)
-stdout: [download] 100.0% of ~   1.00MiB at  165.99KiB/s ETA 00:04 (frag 12/13)
-stdout: [download] 100.0% of ~   1.00MiB at  165.99KiB/s ETA 00:04 (frag 12/13)
-stdout: [download] 100.0% of ~   1.01MiB at  165.99KiB/s ETA 00:04 (frag 12/13)
-stdout: [download] 100.0% of ~   1.01MiB at  165.99KiB/s ETA 00:04 (frag 12/13)
-stdout: [download] 100.0% of ~   1.03MiB at  165.99KiB/s ETA 00:04 (frag 12/13)
-stdout: [download] 100.0% of ~   1.06MiB at  165.99KiB/s ETA 00:04 (frag 12/13)
-stdout: [download] 100.0% of ~   1.12MiB at  165.99KiB/s ETA 00:04 (frag 12/13)
-stdout: [download]  90.1% of ~   1.25MiB at  165.99KiB/s ETA 00:04 (frag 13/13)
-stdout: [download] 100% of    1.12MiB in 00:00:07 at 155.59KiB/s               
-stdout: 
-
-stdout: [ExtractAudio] Destination: C:\Users\kurt\Downloads\YOUR LIFE SERVES ZERO PURPOSE!!! 1756128761.mp3
-
-stdout: Deleting original file C:\Users\kurt\Downloads\YOUR LIFE SERVES ZERO PURPOSE!!! 1756128761.mp4 (pass -k to keep)
-
-stdout: [download] Downloading item 2 of 2
-
-stdout: [youtube] Extracting URL: https://www.youtube.com/watch?v=H93uoCW4-nk
-
-stdout: [youtube] H93uoCW4-nk: Downloading webpage
-
-stdout: [youtube] H93uoCW4-nk: Downloading tv client config
-
-stdout: [youtube] H93uoCW4-nk: Downloading tv player API JSON
-
-stdout: [youtube] H93uoCW4-nk: Downloading ios player API JSON
-
-stdout: [youtube] H93uoCW4-nk: Downloading m3u8 information
-
-stdout: [info] Testing format 234
-
-stdout: [info] H93uoCW4-nk: Downloading 1 format(s): 234
-
-stdout: [hlsnative] Downloading m3u8 manifest
-
-stdout: [hlsnative] Total fragments: 45
-[download] Destination: C:\Users\kurt\Downloads\MINE DIAMONDS  miNE-iMatOR AniMATIon 1756128774.mp4
-
-stdout: [download] 100.0% of ~   1.00KiB at    1.74KiB/s ETA Unknown (frag 0/45)
-stdout: [download]   6.7% of ~  45.00KiB at    1.74KiB/s ETA Unknown (frag 0/45)
-stdout: [download]   5.2% of ~ 135.00KiB at    1.74KiB/s ETA Unknown (frag 0/45)
-stdout: [download]   4.8% of ~ 315.00KiB at    1.74KiB/s ETA Unknown (frag 0/45)
-stdout: [download]   4.6% of ~ 675.00KiB at    1.74KiB/s ETA Unknown (frag 0/45)
-stdout: [download]   3.7% of ~   1.36MiB at    1.74KiB/s ETA Unknown (frag 0/45)
-stdout: [download]   1.1% of ~   4.60MiB at    1.74KiB/s ETA Unknown (frag 1/45)
-stdout: [download]   4.5% of ~   1.15MiB at   40.61KiB/s ETA Unknown (frag 1/45)
-stdout: [download]   4.6% of ~   1.17MiB at   40.61KiB/s ETA Unknown (frag 1/45)
-stdout: [download]   4.8% of ~   1.22MiB at   40.61KiB/s ETA Unknown (frag 1/45)
-stdout: [download]   5.0% of ~   1.30MiB at   40.61KiB/s ETA Unknown (frag 1/45)
-stdout: [download]   5.5% of ~   1.48MiB at   40.61KiB/s ETA Unknown (frag 1/45)
-stdout: [download]   5.9% of ~   1.83MiB at   40.61KiB/s ETA Unknown (frag 1/45)
-stdout: [download]   2.9% of ~   3.74MiB at   40.61KiB/s ETA Unknown (frag 2/45)
-stdout: [download]   6.7% of ~   1.63MiB at   77.33KiB/s ETA Unknown (frag 2/45)
-stdout: [download]   6.8% of ~   1.64MiB at   77.33KiB/s ETA Unknown (frag 2/45)
-stdout: [download]   6.9% of ~   1.67MiB at   77.33KiB/s ETA Unknown (frag 2/45)
-stdout: [download]   7.1% of ~   1.73MiB at   77.33KiB/s ETA Unknown (frag 2/45)
-stdout: [download]   7.5% of ~   1.85MiB at   77.33KiB/s ETA Unknown (frag 2/45)
-stdout: [download]   8.2% of ~   2.08MiB at   77.33KiB/s ETA Unknown (frag 2/45)
-stdout: [download]   8.5% of ~   2.55MiB at   77.33KiB/s ETA Unknown (frag 2/45)
-stdout: [download]   4.5% of ~   4.85MiB at   77.33KiB/s ETA Unknown (frag 3/45)
-stdout: [download]   8.9% of ~   2.43MiB at  109.51KiB/s ETA 00:12 (frag 3/45)  
-stdout: [download]   9.0% of ~   2.44MiB at  109.51KiB/s ETA 00:12 (frag 3/45)
-stdout: [download]   9.0% of ~   2.46MiB at  109.51KiB/s ETA 00:12 (frag 3/45)
-stdout: [download]   9.2% of ~   2.51MiB at  109.51KiB/s ETA 00:12 (frag 3/45)
-stdout: [download]   9.5% of ~   2.59MiB at  109.51KiB/s ETA 00:12 (frag 3/45)
-stdout: [download]  10.0% of ~   2.77MiB at  109.51KiB/s ETA 00:12 (frag 3/45)
-stdout: [download]  10.3% of ~   3.12MiB at  109.51KiB/s ETA 00:12 (frag 3/45)
-stdout: [download]   6.7% of ~   4.81MiB at  109.51KiB/s ETA 00:12 (frag 4/45)
-stdout: [download]  11.1% of ~   2.89MiB at  145.54KiB/s ETA 00:12 (frag 4/45)
-stdout: [download]  11.2% of ~   2.90MiB at  145.54KiB/s ETA 00:12 (frag 4/45)
-stdout: [download]  11.2% of ~   2.92MiB at  145.54KiB/s ETA 00:12 (frag 4/45)
-stdout: [download]  11.4% of ~   2.96MiB at  145.54KiB/s ETA 00:12 (frag 4/45)
-stdout: [download]  11.6% of ~   3.03MiB at  145.54KiB/s ETA 00:12 (frag 4/45)
-stdout: [download]  12.1% of ~   3.17MiB at  145.54KiB/s ETA 00:12 (frag 4/45)
-stdout: [download]  12.3% of ~   3.45MiB at  145.54KiB/s ETA 00:12 (frag 4/45)
-stdout: [download]   9.0% of ~   4.72MiB at  145.54KiB/s ETA 00:12 (frag 5/45)
-stdout: [download]  13.4% of ~   3.17MiB at  147.55KiB/s ETA 00:12 (frag 5/45)
-stdout: [download]  13.4% of ~   3.18MiB at  147.55KiB/s ETA 00:12 (frag 5/45)
-stdout: [download]  13.5% of ~   3.19MiB at  147.55KiB/s ETA 00:12 (frag 5/45)
-stdout: [download]  13.6% of ~   3.22MiB at  147.55KiB/s ETA 00:12 (frag 5/45)
-stdout: [download]  13.8% of ~   3.28MiB at  147.55KiB/s ETA 00:12 (frag 5/45)
-stdout: [download]  13.8% of ~   3.40MiB at  147.55KiB/s ETA 00:12 (frag 5/45)
-stdout: [download]  12.1% of ~   3.87MiB at  147.55KiB/s ETA 00:12 (frag 6/45)
-stdout: [download]  15.6% of ~   3.02MiB at  147.74KiB/s ETA 00:13 (frag 6/45)
-stdout: [download]  15.6% of ~   3.02MiB at  147.74KiB/s ETA 00:13 (frag 6/45)
-stdout: [download]  15.7% of ~   3.04MiB at  147.74KiB/s ETA 00:13 (frag 6/45)
-stdout: [download]  15.8% of ~   3.06MiB at  147.74KiB/s ETA 00:13 (frag 6/45)
-stdout: [download]  16.1% of ~   3.11MiB at  147.74KiB/s ETA 00:13 (frag 6/45)
-stdout: [download]  16.5% of ~   3.21MiB at  147.74KiB/s ETA 00:13 (frag 6/45)
-stdout: [download]  16.3% of ~   3.41MiB at  147.74KiB/s ETA 00:13 (frag 6/45)
-stdout: [download]  13.4% of ~   4.14MiB at  147.74KiB/s ETA 00:13 (frag 7/45)
-stdout: [download]  17.8% of ~   3.13MiB at  128.06KiB/s ETA 00:15 (frag 7/45)
-stdout: [download]  17.8% of ~   3.14MiB at  128.06KiB/s ETA 00:15 (frag 7/45)
-stdout: [download]  17.9% of ~   3.15MiB at  128.06KiB/s ETA 00:15 (frag 7/45)
-stdout: [download]  18.0% of ~   3.17MiB at  128.06KiB/s ETA 00:15 (frag 7/45)
-stdout: [download]  18.3% of ~   3.22MiB at  128.06KiB/s ETA 00:15 (frag 7/45)
-stdout: [download]  18.6% of ~   3.30MiB at  128.06KiB/s ETA 00:15 (frag 7/45)
-stdout: [download]  16.2% of ~   3.79MiB at  128.06KiB/s ETA 00:15 (frag 8/45)
-stdout: [download]  20.0% of ~   3.08MiB at      0.00B/s ETA Unknown (frag 8/45)
-stdout: [download]  20.1% of ~   3.08MiB at      0.00B/s ETA Unknown (frag 8/45)
-stdout: [download]  20.1% of ~   3.09MiB at      0.00B/s ETA Unknown (frag 8/45)
-stdout: [download]  20.3% of ~   3.11MiB at      0.00B/s ETA Unknown (frag 8/45)
-stdout: [download]  20.5% of ~   3.15MiB at      0.00B/s ETA Unknown (frag 8/45)
-stdout: [download]  21.0% of ~   3.23MiB at      0.00B/s ETA Unknown (frag 8/45)
-stdout: [download]  21.0% of ~   3.38MiB at      0.00B/s ETA Unknown (frag 8/45)
-stdout: [download]  17.6% of ~   4.03MiB at      0.00B/s ETA Unknown (frag 9/45)
-stdout: [download]  22.3% of ~   3.20MiB at  117.34KiB/s ETA 00:06 (frag 9/45)  
-stdout: [download]  22.3% of ~   3.20MiB at  117.34KiB/s ETA 00:06 (frag 9/45)
-stdout: [download]  22.3% of ~   3.21MiB at  117.34KiB/s ETA 00:06 (frag 9/45)
-stdout: [download]  22.5% of ~   3.23MiB at  117.34KiB/s ETA 00:06 (frag 9/45)
-stdout: [download]  22.7% of ~   3.26MiB at  117.34KiB/s ETA 00:06 (frag 9/45)
-stdout: [download]  23.2% of ~   3.33MiB at  117.34KiB/s ETA 00:06 (frag 9/45)
-stdout: [download]  22.7% of ~   3.48MiB at  117.34KiB/s ETA 00:06 (frag 9/45)
-stdout: [download]  20.2% of ~   3.90MiB at  117.34KiB/s ETA 00:06 (frag 10/45)
-stdout: [download]  24.5% of ~   3.22MiB at  100.63KiB/s ETA 00:09 (frag 10/45)
-stdout: [download]  24.5% of ~   3.23MiB at  100.63KiB/s ETA 00:09 (frag 10/45)
-stdout: [download]  24.6% of ~   3.24MiB at  100.63KiB/s ETA 00:09 (frag 10/45)
-stdout: [download]  24.7% of ~   3.25MiB at  100.63KiB/s ETA 00:09 (frag 10/45)
-stdout: [download]  24.9% of ~   3.28MiB at  100.63KiB/s ETA 00:09 (frag 10/45)
-stdout: [download]  25.4% of ~   3.35MiB at  100.63KiB/s ETA 00:09 (frag 10/45)
-stdout: [download]  25.1% of ~   3.48MiB at  100.63KiB/s ETA 00:09 (frag 10/45)
-stdout: [download]  22.3% of ~   3.93MiB at  100.63KiB/s ETA 00:09 (frag 11/45)
-stdout: [download]  26.7% of ~   3.28MiB at      0.00B/s ETA Unknown (frag 11/45)
-stdout: [download]  26.7% of ~   3.28MiB at      0.00B/s ETA Unknown (frag 11/45)
-stdout: [download]  26.8% of ~   3.29MiB at      0.00B/s ETA Unknown (frag 11/45)
-stdout: [download]  26.9% of ~   3.30MiB at      0.00B/s ETA Unknown (frag 11/45)
-stdout: [download]  27.1% of ~   3.33MiB at      0.00B/s ETA Unknown (frag 11/45)
-stdout: [download]  27.6% of ~   3.39MiB at   84.93KiB/s ETA 00:08 (frag 11/45)  
-stdout: [download]  27.4% of ~   3.51MiB at  130.38KiB/s ETA 00:09 (frag 11/45)
-stdout: [download]  24.4% of ~   3.93MiB at  130.38KiB/s ETA 00:09 (frag 12/45)
-stdout: [download]  28.9% of ~   3.33MiB at  134.31KiB/s ETA 00:09 (frag 12/45)
-stdout: [download]  28.9% of ~   3.33MiB at  134.31KiB/s ETA 00:09 (frag 12/45)
-stdout: [download]  29.0% of ~   3.34MiB at  134.31KiB/s ETA 00:09 (frag 12/45)
-stdout: [download]  29.1% of ~   3.35MiB at  134.31KiB/s ETA 00:09 (frag 12/45)
-stdout: [download]  29.4% of ~   3.38MiB at  134.31KiB/s ETA 00:09 (frag 12/45)
-stdout: [download]  29.8% of ~   3.43MiB at  134.31KiB/s ETA 00:09 (frag 12/45)
-stdout: [download]  29.3% of ~   3.54MiB at  134.31KiB/s ETA 00:09 (frag 12/45)
-stdout: [download]  26.9% of ~   3.86MiB at  134.31KiB/s ETA 00:09 (frag 13/45)
-stdout: [download]  31.1% of ~   3.34MiB at  122.74KiB/s ETA 00:11 (frag 13/45)
-stdout: [download]  31.2% of ~   3.34MiB at  122.74KiB/s ETA 00:11 (frag 13/45)
-stdout: [download]  31.2% of ~   3.34MiB at  122.74KiB/s ETA 00:11 (frag 13/45)
-stdout: [download]  31.3% of ~   3.36MiB at  122.74KiB/s ETA 00:11 (frag 13/45)
-stdout: [download]  31.6% of ~   3.38MiB at  122.74KiB/s ETA 00:11 (frag 13/45)
-stdout: [download]  32.0% of ~   3.43MiB at  122.74KiB/s ETA 00:11 (frag 13/45)
-stdout: [download]  32.5% of ~   3.53MiB at  122.74KiB/s ETA 00:11 (frag 13/45)
-stdout: [download]  28.4% of ~   4.04MiB at  122.74KiB/s ETA 00:11 (frag 14/45)
-stdout: [download]  33.4% of ~   3.44MiB at  100.48KiB/s ETA 00:15 (frag 14/45)
-stdout: [download]  33.4% of ~   3.44MiB at  100.48KiB/s ETA 00:15 (frag 14/45)
-stdout: [download]  33.4% of ~   3.45MiB at  100.48KiB/s ETA 00:15 (frag 14/45)
-stdout: [download]  33.6% of ~   3.46MiB at  100.48KiB/s ETA 00:15 (frag 14/45)
-stdout: [download]  33.8% of ~   3.48MiB at  100.48KiB/s ETA 00:15 (frag 14/45)
-stdout: [download]  34.2% of ~   3.53MiB at  100.48KiB/s ETA 00:15 (frag 14/45)
-stdout: [download]  34.2% of ~   3.62MiB at  100.48KiB/s ETA 00:15 (frag 14/45)
-stdout: [download]  31.0% of ~   3.99MiB at  100.48KiB/s ETA 00:15 (frag 15/45)
-stdout: [download]  35.6% of ~   3.48MiB at   92.75KiB/s ETA 00:16 (frag 15/45)
-stdout: [download]  35.6% of ~   3.49MiB at   92.75KiB/s ETA 00:16 (frag 15/45)
-stdout: [download]  35.7% of ~   3.49MiB at   92.75KiB/s ETA 00:16 (frag 15/45)
-stdout: [download]  35.8% of ~   3.50MiB at   92.75KiB/s ETA 00:16 (frag 15/45)
-stdout: [download]  36.0% of ~   3.52MiB at   92.75KiB/s ETA 00:16 (frag 15/45)
-stdout: [download]  36.3% of ~   3.57MiB at   92.75KiB/s ETA 00:16 (frag 15/45)
-stdout: [download]  34.1% of ~   3.80MiB at   92.75KiB/s ETA 00:16 (frag 16/45)
-stdout: [download]  37.8% of ~   3.43MiB at  102.66KiB/s ETA 00:16 (frag 16/45)
-stdout: [download]  37.8% of ~   3.43MiB at  102.66KiB/s ETA 00:16 (frag 16/45)
-stdout: [download]  37.9% of ~   3.43MiB at  102.66KiB/s ETA 00:16 (frag 16/45)
-stdout: [download]  38.0% of ~   3.44MiB at  102.66KiB/s ETA 00:16 (frag 16/45)
-stdout: [download]  38.2% of ~   3.47MiB at  102.66KiB/s ETA 00:16 (frag 16/45)
-stdout: [download]  38.7% of ~   3.51MiB at  102.66KiB/s ETA 00:16 (frag 16/45)
-stdout: [download]  39.0% of ~   3.59MiB at  102.66KiB/s ETA 00:16 (frag 16/45)
-stdout: [download]  35.1% of ~   3.99MiB at  102.66KiB/s ETA 00:16 (frag 17/45)
-stdout: [download]  40.0% of ~   3.50MiB at  117.72KiB/s ETA 00:16 (frag 17/45)
-stdout: [download]  40.1% of ~   3.50MiB at  117.72KiB/s ETA 00:16 (frag 17/45)
-stdout: [download]  40.1% of ~   3.51MiB at  117.72KiB/s ETA 00:16 (frag 17/45)
-stdout: [download]  40.2% of ~   3.52MiB at  117.72KiB/s ETA 00:16 (frag 17/45)
-stdout: [download]  40.4% of ~   3.54MiB at  117.72KiB/s ETA 00:16 (frag 17/45)
-stdout: [download]  40.9% of ~   3.58MiB at  117.72KiB/s ETA 00:16 (frag 17/45)
-stdout: [download]  41.1% of ~   3.66MiB at  117.72KiB/s ETA 00:16 (frag 17/45)
-stdout: [download]  37.5% of ~   4.01MiB at  117.72KiB/s ETA 00:16 (frag 18/45)
-stdout: [download]  42.2% of ~   3.56MiB at  138.33KiB/s ETA 00:15 (frag 18/45)
-stdout: [download]  42.3% of ~   3.56MiB at  138.33KiB/s ETA 00:15 (frag 18/45)
-stdout: [download]  42.3% of ~   3.56MiB at  138.33KiB/s ETA 00:15 (frag 18/45)
-stdout: [download]  42.4% of ~   3.57MiB at  138.33KiB/s ETA 00:15 (frag 18/45)
-stdout: [download]  42.7% of ~   3.59MiB at  138.33KiB/s ETA 00:15 (frag 18/45)
-stdout: [download]  43.1% of ~   3.63MiB at  138.33KiB/s ETA 00:15 (frag 18/45)
-stdout: [download]  42.3% of ~   3.70MiB at  138.33KiB/s ETA 00:15 (frag 18/45)
-stdout: [download]  40.5% of ~   3.87MiB at  138.33KiB/s ETA 00:15 (frag 19/45)
-stdout: [download]  44.5% of ~   3.53MiB at  156.92KiB/s ETA 00:15 (frag 19/45)
-stdout: [download]  44.5% of ~   3.53MiB at  156.92KiB/s ETA 00:15 (frag 19/45)
-stdout: [download]  44.6% of ~   3.54MiB at  156.92KiB/s ETA 00:15 (frag 19/45)
-stdout: [download]  44.7% of ~   3.54MiB at  156.92KiB/s ETA 00:15 (frag 19/45)
-stdout: [download]  44.9% of ~   3.56MiB at  156.92KiB/s ETA 00:15 (frag 19/45)
-stdout: [download]  45.3% of ~   3.60MiB at  156.92KiB/s ETA 00:15 (frag 19/45)
-stdout: [download]  44.7% of ~   3.67MiB at  156.92KiB/s ETA 00:15 (frag 19/45)
-stdout: [download]  42.6% of ~   3.84MiB at  156.92KiB/s ETA 00:15 (frag 20/45)
-stdout: [download]  46.7% of ~   3.51MiB at  148.84KiB/s ETA 00:15 (frag 20/45)
-stdout: [download]  46.7% of ~   3.51MiB at  148.84KiB/s ETA 00:15 (frag 20/45)
-stdout: [download]  46.8% of ~   3.52MiB at  148.84KiB/s ETA 00:15 (frag 20/45)
-stdout: [download]  46.9% of ~   3.52MiB at  148.84KiB/s ETA 00:15 (frag 20/45)
-stdout: [download]  47.1% of ~   3.54MiB at  148.84KiB/s ETA 00:15 (frag 20/45)
-stdout: [download]  47.5% of ~   3.57MiB at  148.84KiB/s ETA 00:15 (frag 20/45)
-stdout: [download]  47.0% of ~   3.64MiB at  148.84KiB/s ETA 00:15 (frag 20/45)
-stdout: [download]  44.7% of ~   3.83MiB at  148.84KiB/s ETA 00:15 (frag 21/45)
-stdout: [download]  48.9% of ~   3.50MiB at  139.59KiB/s ETA 00:15 (frag 21/45)
-stdout: [download]  48.9% of ~   3.50MiB at  139.59KiB/s ETA 00:15 (frag 21/45)
-stdout: [download]  49.0% of ~   3.51MiB at  139.59KiB/s ETA 00:15 (frag 21/45)
-stdout: [download]  49.1% of ~   3.52MiB at  139.59KiB/s ETA 00:15 (frag 21/45)
-stdout: [download]  49.3% of ~   3.53MiB at  139.59KiB/s ETA 00:15 (frag 21/45)
-stdout: [download]  49.3% of ~   3.56MiB at  139.59KiB/s ETA 00:15 (frag 21/45)
-stdout: [download]  47.6% of ~   3.69MiB at  139.59KiB/s ETA 00:15 (frag 22/45)
-stdout: [download]  51.1% of ~   3.44MiB at  113.38KiB/s ETA 00:17 (frag 22/45)
-stdout: [download]  51.2% of ~   3.44MiB at  113.38KiB/s ETA 00:17 (frag 22/45)
-stdout: [download]  51.2% of ~   3.45MiB at  113.38KiB/s ETA 00:17 (frag 22/45)
-stdout: [download]  51.3% of ~   3.45MiB at  113.38KiB/s ETA 00:17 (frag 22/45)
-stdout: [download]  51.6% of ~   3.47MiB at  113.38KiB/s ETA 00:17 (frag 22/45)
-stdout: [download]  52.0% of ~   3.50MiB at  113.38KiB/s ETA 00:17 (frag 22/45)
-stdout: [download]  52.1% of ~   3.56MiB at  113.38KiB/s ETA 00:17 (frag 22/45)
-stdout: [download]  48.6% of ~   3.82MiB at  113.38KiB/s ETA 00:17 (frag 23/45)
-stdout: [download]  53.4% of ~   3.48MiB at  102.89KiB/s ETA 00:17 (frag 23/45)
-stdout: [download]  53.4% of ~   3.48MiB at  102.89KiB/s ETA 00:17 (frag 23/45)
-stdout: [download]  53.4% of ~   3.48MiB at  102.89KiB/s ETA 00:17 (frag 23/45)
-stdout: [download]  53.6% of ~   3.49MiB at   97.22KiB/s ETA 00:17 (frag 23/45)
-stdout: [download]  53.6% of ~   3.51MiB at   97.22KiB/s ETA 00:17 (frag 23/45)
-stdout: [download]  53.8% of ~   3.52MiB at   97.22KiB/s ETA 00:17 (frag 23/45)
-stdout: [download]  54.1% of ~   3.56MiB at   97.22KiB/s ETA 00:17 (frag 23/45)
-stdout: [download]  51.5% of ~   3.73MiB at   97.22KiB/s ETA 00:17 (frag 24/45)
-stdout: [download]  55.6% of ~   3.46MiB at   88.44KiB/s ETA 00:18 (frag 24/45)
-stdout: [download]  55.6% of ~   3.46MiB at   88.44KiB/s ETA 00:18 (frag 24/45)
-stdout: [download]  55.7% of ~   3.47MiB at   88.44KiB/s ETA 00:18 (frag 24/45)
-stdout: [download]  55.8% of ~   3.47MiB at   88.44KiB/s ETA 00:18 (frag 24/45)
-stdout: [download]  56.0% of ~   3.49MiB at   88.44KiB/s ETA 00:18 (frag 24/45)
-stdout: [download]  56.0% of ~   3.52MiB at   88.44KiB/s ETA 00:18 (frag 24/45)
-stdout: [download]  54.3% of ~   3.63MiB at   88.44KiB/s ETA 00:18 (frag 25/45)
-stdout: [download]  57.8% of ~   3.41MiB at   74.15KiB/s ETA 00:20 (frag 25/45)
-stdout: [download]  57.8% of ~   3.41MiB at   74.15KiB/s ETA 00:20 (frag 25/45)
-stdout: [download]  57.9% of ~   3.42MiB at   74.15KiB/s ETA 00:20 (frag 25/45)
-stdout: [download]  58.0% of ~   3.42MiB at   74.15KiB/s ETA 00:20 (frag 25/45)
-stdout: [download]  58.2% of ~   3.44MiB at   74.15KiB/s ETA 00:20 (frag 25/45)
-stdout: [download]  58.7% of ~   3.46MiB at   74.15KiB/s ETA 00:20 (frag 25/45)
-stdout: [download]  58.8% of ~   3.52MiB at   74.15KiB/s ETA 00:20 (frag 25/45)
-stdout: [download]  55.2% of ~   3.75MiB at   74.15KiB/s ETA 00:20 (frag 26/45)
-stdout: [download]  60.0% of ~   3.45MiB at   75.48KiB/s ETA 00:19 (frag 26/45)
-stdout: [download]  60.1% of ~   3.45MiB at   75.48KiB/s ETA 00:19 (frag 26/45)
-stdout: [download]  60.1% of ~   3.45MiB at   75.48KiB/s ETA 00:19 (frag 26/45)
-stdout: [download]  60.2% of ~   3.46MiB at   75.48KiB/s ETA 00:19 (frag 26/45)
-stdout: [download]  60.5% of ~   3.47MiB at   75.48KiB/s ETA 00:19 (frag 26/45)
-stdout: [download]  60.9% of ~   3.50MiB at   75.48KiB/s ETA 00:19 (frag 26/45)
-stdout: [download]  61.0% of ~   3.55MiB at   75.48KiB/s ETA 00:19 (frag 26/45)
-stdout: [download]  57.4% of ~   3.77MiB at   75.48KiB/s ETA 00:19 (frag 27/45)
-stdout: [download]  62.3% of ~   3.48MiB at   82.73KiB/s ETA 00:19 (frag 27/45)
-stdout: [download]  62.3% of ~   3.48MiB at   82.73KiB/s ETA 00:19 (frag 27/45)
-stdout: [download]  62.3% of ~   3.48MiB at   82.73KiB/s ETA 00:19 (frag 27/45)
-stdout: [download]  62.4% of ~   3.49MiB at   82.73KiB/s ETA 00:19 (frag 27/45)
-stdout: [download]  62.7% of ~   3.50MiB at   82.73KiB/s ETA 00:19 (frag 27/45)
-stdout: [download]  63.1% of ~   3.53MiB at   82.73KiB/s ETA 00:19 (frag 27/45)
-stdout: [download]  62.9% of ~   3.58MiB at   82.73KiB/s ETA 00:19 (frag 27/45)
-stdout: [download]  59.9% of ~   3.76MiB at   82.73KiB/s ETA 00:19 (frag 28/45)
-stdout: [download]  64.5% of ~   3.49MiB at   96.41KiB/s ETA 00:18 (frag 28/45)
-stdout: [download]  64.5% of ~   3.49MiB at   96.41KiB/s ETA 00:18 (frag 28/45)
-stdout: [download]  64.6% of ~   3.50MiB at   96.41KiB/s ETA 00:18 (frag 28/45)
-stdout: [download]  64.7% of ~   3.50MiB at   96.41KiB/s ETA 00:18 (frag 28/45)
-stdout: [download]  64.9% of ~   3.52MiB at   96.41KiB/s ETA 00:18 (frag 28/45)
-stdout: [download]  65.3% of ~   3.54MiB at   96.41KiB/s ETA 00:18 (frag 28/45)
-stdout: [download]  65.1% of ~   3.59MiB at   96.41KiB/s ETA 00:18 (frag 28/45)
-stdout: [download]  62.2% of ~   3.76MiB at   96.41KiB/s ETA 00:18 (frag 29/45)
-stdout: [download]  66.7% of ~   3.51MiB at  104.32KiB/s ETA 00:17 (frag 29/45)
-stdout: [download]  66.7% of ~   3.51MiB at  104.32KiB/s ETA 00:17 (frag 29/45)
-stdout: [download]  66.8% of ~   3.51MiB at  104.32KiB/s ETA 00:17 (frag 29/45)
-stdout: [download]  66.9% of ~   3.52MiB at  104.32KiB/s ETA 00:17 (frag 29/45)
-stdout: [download]  67.1% of ~   3.53MiB at  104.32KiB/s ETA 00:17 (frag 29/45)
-stdout: [download]  67.1% of ~   3.55MiB at  104.32KiB/s ETA 00:17 (frag 29/45)
-stdout: [download]  65.4% of ~   3.65MiB at  104.32KiB/s ETA 00:17 (frag 30/45)
-stdout: [download]  68.9% of ~   3.46MiB at  107.41KiB/s ETA 00:16 (frag 30/45)
-stdout: [download]  68.9% of ~   3.46MiB at  107.41KiB/s ETA 00:16 (frag 30/45)
-stdout: [download]  69.0% of ~   3.47MiB at  107.41KiB/s ETA 00:16 (frag 30/45)
-stdout: [download]  69.1% of ~   3.47MiB at  107.41KiB/s ETA 00:16 (frag 30/45)
-stdout: [download]  69.3% of ~   3.48MiB at  107.41KiB/s ETA 00:16 (frag 30/45)
-stdout: [download]  69.8% of ~   3.50MiB at  107.41KiB/s ETA 00:16 (frag 30/45)
-stdout: [download]  69.8% of ~   3.55MiB at  107.41KiB/s ETA 00:16 (frag 30/45)
-stdout: [download]  66.4% of ~   3.73MiB at  107.41KiB/s ETA 00:16 (frag 31/45)
-stdout: [download]  71.1% of ~   3.48MiB at  108.86KiB/s ETA 00:15 (frag 31/45)
-stdout: [download]  71.2% of ~   3.48MiB at  108.86KiB/s ETA 00:15 (frag 31/45)
-stdout: [download]  71.2% of ~   3.49MiB at  108.86KiB/s ETA 00:15 (frag 31/45)
-stdout: [download]  71.3% of ~   3.49MiB at  108.86KiB/s ETA 00:15 (frag 31/45)
-stdout: [download]  71.6% of ~   3.50MiB at  108.86KiB/s ETA 00:15 (frag 31/45)
-stdout: [download]  72.0% of ~   3.53MiB at  108.86KiB/s ETA 00:15 (frag 31/45)
-stdout: [download]  72.4% of ~   3.57MiB at  108.86KiB/s ETA 00:15 (frag 31/45)
-stdout: [download]  68.3% of ~   3.78MiB at  108.86KiB/s ETA 00:15 (frag 32/45)
-stdout: [download]  73.4% of ~   3.52MiB at  110.21KiB/s ETA 00:15 (frag 32/45)
-stdout: [download]  73.4% of ~   3.52MiB at  110.21KiB/s ETA 00:15 (frag 32/45)
-stdout: [download]  73.4% of ~   3.53MiB at  110.21KiB/s ETA 00:15 (frag 32/45)
-stdout: [download]  73.6% of ~   3.53MiB at  110.21KiB/s ETA 00:15 (frag 32/45)
-stdout: [download]  73.8% of ~   3.54MiB at  110.21KiB/s ETA 00:15 (frag 32/45)
-stdout: [download]  74.1% of ~   3.56MiB at  110.21KiB/s ETA 00:15 (frag 32/45)
-stdout: [download]  71.8% of ~   3.68MiB at  110.21KiB/s ETA 00:15 (frag 33/45)
-stdout: [download]  75.6% of ~   3.49MiB at   96.95KiB/s ETA 00:14 (frag 33/45)
-stdout: [download]  75.6% of ~   3.50MiB at   96.95KiB/s ETA 00:14 (frag 33/45)
-stdout: [download]  75.7% of ~   3.50MiB at   96.95KiB/s ETA 00:14 (frag 33/45)
-stdout: [download]  75.8% of ~   3.50MiB at   96.95KiB/s ETA 00:14 (frag 33/45)
-stdout: [download]  76.0% of ~   3.51MiB at   96.95KiB/s ETA 00:14 (frag 33/45)
-stdout: [download]  76.4% of ~   3.53MiB at   96.95KiB/s ETA 00:14 (frag 33/45)
-stdout: [download]  76.1% of ~   3.58MiB at   96.95KiB/s ETA 00:14 (frag 33/45)
-stdout: [download]  73.4% of ~   3.71MiB at   96.95KiB/s ETA 00:14 (frag 34/45)
-stdout: [download]  77.8% of ~   3.50MiB at      0.00B/s ETA Unknown (frag 34/45)
-stdout: [download]  77.8% of ~   3.50MiB at      0.00B/s ETA Unknown (frag 34/45)
-stdout: [download]  77.9% of ~   3.50MiB at      0.00B/s ETA Unknown (frag 34/45)
-stdout: [download]  78.0% of ~   3.51MiB at      0.00B/s ETA Unknown (frag 34/45)
-stdout: [download]  78.2% of ~   3.52MiB at      0.00B/s ETA Unknown (frag 34/45)
-stdout: [download]  78.7% of ~   3.54MiB at      0.00B/s ETA Unknown (frag 34/45)
-stdout: [download]  78.5% of ~   3.58MiB at      0.00B/s ETA Unknown (frag 34/45)
-stdout: [download]  75.4% of ~   3.72MiB at      0.00B/s ETA Unknown (frag 35/45)
-stdout: [download]  80.0% of ~   3.51MiB at   41.95KiB/s ETA 00:05 (frag 35/45)  
-stdout: [download]  80.1% of ~   3.51MiB at   41.95KiB/s ETA 00:05 (frag 35/45)
-stdout: [download]  80.1% of ~   3.51MiB at   41.95KiB/s ETA 00:05 (frag 35/45)
-stdout: [download]  80.2% of ~   3.52MiB at   41.95KiB/s ETA 00:05 (frag 35/45)
-stdout: [download]  80.4% of ~   3.53MiB at   41.95KiB/s ETA 00:05 (frag 35/45)
-stdout: [download]  80.9% of ~   3.55MiB at   41.95KiB/s ETA 00:05 (frag 35/45)
-stdout: [download]  80.6% of ~   3.59MiB at   41.95KiB/s ETA 00:05 (frag 35/45)
-stdout: [download]  77.8% of ~   3.72MiB at   41.95KiB/s ETA 00:05 (frag 36/45)
-stdout: [download]  82.2% of ~   3.52MiB at   51.20KiB/s ETA 00:05 (frag 36/45)
-stdout: [download]  82.3% of ~   3.52MiB at   51.20KiB/s ETA 00:05 (frag 36/45)
-stdout: [download]  82.3% of ~   3.52MiB at   51.20KiB/s ETA 00:05 (frag 36/45)
-stdout: [download]  82.4% of ~   3.52MiB at   51.20KiB/s ETA 00:05 (frag 36/45)
-stdout: [download]  82.7% of ~   3.53MiB at   51.20KiB/s ETA 00:05 (frag 36/45)
-stdout: [download]  83.1% of ~   3.55MiB at   51.20KiB/s ETA 00:05 (frag 36/45)
-stdout: [download]  83.0% of ~   3.59MiB at   51.20KiB/s ETA 00:05 (frag 36/45)
-stdout: [download]  79.8% of ~   3.73MiB at   51.20KiB/s ETA 00:05 (frag 37/45)
-stdout: [download]  84.5% of ~   3.53MiB at   55.36KiB/s ETA 00:05 (frag 37/45)
-stdout: [download]  84.5% of ~   3.53MiB at   55.36KiB/s ETA 00:05 (frag 37/45)
-stdout: [download]  84.6% of ~   3.53MiB at   55.36KiB/s ETA 00:05 (frag 37/45)
-stdout: [download]  84.7% of ~   3.54MiB at   55.36KiB/s ETA 00:05 (frag 37/45)
-stdout: [download]  84.9% of ~   3.55MiB at   55.36KiB/s ETA 00:05 (frag 37/45)
-stdout: [download]  84.9% of ~   3.57MiB at   55.36KiB/s ETA 00:05 (frag 37/45)
-stdout: [download]  83.2% of ~   3.64MiB at   55.36KiB/s ETA 00:05 (frag 38/45)
-stdout: [download]  86.7% of ~   3.49MiB at   64.98KiB/s ETA 00:05 (frag 38/45)
-stdout: [download]  86.7% of ~   3.49MiB at   64.98KiB/s ETA 00:05 (frag 38/45)
-stdout: [download]  86.8% of ~   3.50MiB at   64.98KiB/s ETA 00:05 (frag 38/45)
-stdout: [download]  86.9% of ~   3.50MiB at   64.98KiB/s ETA 00:05 (frag 38/45)
-stdout: [download]  87.1% of ~   3.51MiB at   64.98KiB/s ETA 00:05 (frag 38/45)
-stdout: [download]  87.6% of ~   3.53MiB at   64.98KiB/s ETA 00:05 (frag 38/45)
-stdout: [download]  88.0% of ~   3.56MiB at   64.98KiB/s ETA 00:05 (frag 38/45)
-stdout: [download]  83.8% of ~   3.74MiB at   64.98KiB/s ETA 00:05 (frag 39/45)
-stdout: [download]  88.9% of ~   3.53MiB at   77.61KiB/s ETA 00:05 (frag 39/45)
-stdout: [download]  88.9% of ~   3.53MiB at   77.61KiB/s ETA 00:05 (frag 39/45)
-stdout: [download]  89.0% of ~   3.53MiB at   77.61KiB/s ETA 00:05 (frag 39/45)
-stdout: [download]  89.1% of ~   3.54MiB at   77.61KiB/s ETA 00:05 (frag 39/45)
-stdout: [download]  89.3% of ~   3.54MiB at   77.61KiB/s ETA 00:05 (frag 39/45)
-stdout: [download]  89.8% of ~   3.56MiB at   77.61KiB/s ETA 00:05 (frag 39/45)
-stdout: [download]  89.4% of ~   3.60MiB at   77.61KiB/s ETA 00:05 (frag 39/45)
-stdout: [download]  86.7% of ~   3.71MiB at   77.61KiB/s ETA 00:05 (frag 40/45)
-stdout: [download]  91.1% of ~   3.53MiB at   88.30KiB/s ETA 00:05 (frag 40/45)
-stdout: [download]  91.2% of ~   3.53MiB at   88.30KiB/s ETA 00:05 (frag 40/45)
-stdout: [download]  91.2% of ~   3.54MiB at   88.30KiB/s ETA 00:05 (frag 40/45)
-stdout: [download]  91.3% of ~   3.54MiB at   88.30KiB/s ETA 00:05 (frag 40/45)
-stdout: [download]  91.6% of ~   3.55MiB at   88.30KiB/s ETA 00:05 (frag 40/45)
-stdout: [download]  91.6% of ~   3.57MiB at   88.30KiB/s ETA 00:05 (frag 40/45)
-stdout: [download]  89.8% of ~   3.64MiB at   88.30KiB/s ETA 00:05 (frag 41/45)
-stdout: [download]  93.4% of ~   3.50MiB at   91.23KiB/s ETA 00:05 (frag 41/45)
-stdout: [download]  93.4% of ~   3.50MiB at   91.23KiB/s ETA 00:05 (frag 41/45)
-stdout: [download]  93.4% of ~   3.50MiB at   91.23KiB/s ETA 00:05 (frag 41/45)
-stdout: [download]  93.6% of ~   3.51MiB at   91.23KiB/s ETA 00:05 (frag 41/45)
-stdout: [download]  93.8% of ~   3.52MiB at   91.23KiB/s ETA 00:05 (frag 41/45)
-stdout: [download]  94.2% of ~   3.53MiB at   91.23KiB/s ETA 00:05 (frag 41/45)
-stdout: [download]  93.7% of ~   3.57MiB at   91.23KiB/s ETA 00:05 (frag 41/45)
-stdout: [download]  91.3% of ~   3.66MiB at   91.23KiB/s ETA 00:05 (frag 42/45)
-stdout: [download]  95.6% of ~   3.50MiB at   88.44KiB/s ETA 00:04 (frag 42/45)
-stdout: [download]  95.6% of ~   3.50MiB at   88.44KiB/s ETA 00:04 (frag 42/45)
-stdout: [download]  95.7% of ~   3.50MiB at   88.44KiB/s ETA 00:04 (frag 42/45)
-stdout: [download]  95.8% of ~   3.50MiB at   88.44KiB/s ETA 00:04 (frag 42/45)
-stdout: [download]  96.0% of ~   3.51MiB at   88.44KiB/s ETA 00:04 (frag 42/45)
-stdout: [download]  96.4% of ~   3.53MiB at   88.44KiB/s ETA 00:04 (frag 42/45)
-stdout: [download]  96.6% of ~   3.56MiB at   88.44KiB/s ETA 00:04 (frag 42/45)
-stdout: [download]  92.9% of ~   3.70MiB at   88.44KiB/s ETA 00:04 (frag 43/45)
-stdout: [download]  97.8% of ~   3.52MiB at   85.71KiB/s ETA 00:04 (frag 43/45)
-stdout: [download]  97.8% of ~   3.52MiB at   85.71KiB/s ETA 00:04 (frag 43/45)
-stdout: [download]  97.9% of ~   3.52MiB at   85.71KiB/s ETA 00:04 (frag 43/45)
-stdout: [download]  98.0% of ~   3.53MiB at   85.71KiB/s ETA 00:04 (frag 43/45)
-stdout: [download]  98.2% of ~   3.53MiB at   85.71KiB/s ETA 00:04 (frag 43/45)
-stdout: [download]  98.7% of ~   3.55MiB at   85.71KiB/s ETA 00:04 (frag 43/45)
-stdout: [download]  98.2% of ~   3.58MiB at   85.71KiB/s ETA 00:04 (frag 43/45)
-stdout: [download]  95.7% of ~   3.68MiB at   85.71KiB/s ETA 00:04 (frag 44/45)
-stdout: [download] 100.0% of ~   3.52MiB at   82.62KiB/s ETA 00:03 (frag 44/45)
-stdout: [download] 100.0% of ~   3.52MiB at   82.62KiB/s ETA 00:03 (frag 44/45)
-stdout: [download] 100.0% of ~   3.53MiB at   82.62KiB/s ETA 00:03 (frag 44/45)
-stdout: [download] 100.0% of ~   3.53MiB at   82.62KiB/s ETA 00:03 (frag 44/45)
-stdout: [download] 100.0% of ~   3.55MiB at   82.58KiB/s ETA 00:03 (frag 44/45)
-stdout: [download] 100.0% of ~   3.58MiB at   84.52KiB/s ETA 00:03 (frag 44/45)
-stdout: [download]  98.4% of ~   3.63MiB at   84.52KiB/s ETA 00:03 (frag 45/45)
-stdout: [download] 100% of    3.58MiB in 00:00:57 at 63.31KiB/s                
-stdout: 
-
-stdout: [ExtractAudio] Destination: C:\Users\kurt\Downloads\MINE DIAMONDS  miNE-iMatOR AniMATIon 1756128774.mp3
-
-stdout: Deleting original file C:\Users\kurt\Downloads\MINE DIAMONDS  miNE-iMatOR AniMATIon 1756128774.mp4 (pass -k to keep)
-
-stdout: [download] Finished downloading playlist: stereo mix
-
-child process exited with code 0

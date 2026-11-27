@@ -1,18 +1,36 @@
-# yt-dlp_extension
-Extension + Local App for downloading from Youtube with preferred types using yt-dlp
+# YouTube downloader for Chrome
 
-Installation:
-1. Install dependencies: [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFMPEG](https://ffmpeg.org/)
-    - Make sure both are working by trying to download via yt-dlp that uses post-processing (ffmpeg)
-        - Bahala ka na bai
+Download YouTube videos as MP4 or MP3 with a Chrome extension and a Windows helper that runs yt-dlp.
 
-2. Add the file location of /localapp/nativemessaging.json to your registry:
-`REG ADD "HKCU\Software\Google\Chrome\NativeMessagingHosts\local.unlimitedlyfes.ytdlp_extension" /ve /t REG_SZ /d "C:\path\to\yt-dlp_extension\localapp\nativemessaging.json" /f`
+## Windows setup
 
-3. Upload /extension/dist/ as a chrome extension
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer, an [official yt-dlp release](https://github.com/yt-dlp/yt-dlp/releases/latest), and [FFmpeg](https://ffmpeg.org/). Add `node.exe`, `yt-dlp.exe`, `ffmpeg.exe`, and `ffprobe.exe` to your PATH. The helper uses Node.js for YouTube's JavaScript challenges. If you use the pip distribution, install `yt-dlp[default]` to include the [challenge scripts](https://github.com/yt-dlp/yt-dlp/wiki/EJS).
+2. Build the extension from the repository root in PowerShell.
 
-4. Copy the chrome extension's URL, open /localapp/nativemessaging.json, and replace the allowed_origins with the copied extension URL
+   ```powershell
+   Push-Location extension
+   npm ci
+   npm run build
+   Pop-Location
+   ```
 
-5. Change the paths in nativemessaging.json and run.bat to the appropriate paths in your machine
+3. Open `chrome://extensions`, turn on **Developer mode**, and load `extension/dist` using **Load unpacked**. Copy the extension ID.
+4. Register the helper for your Windows account. The script prompts for the ID. It also accepts `-ExtensionId` for unattended setup or `-CheckOnly` to check dependencies.
 
-gudnayt
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\localapp\setup.ps1
+   ```
+
+5. Open the extension popup. Restart Chrome if you changed PATH while Chrome was running. Run setup again if you move the checkout or Chrome assigns a new extension ID.
+
+For an existing installation, reload the rebuilt extension on `chrome://extensions` and run step 4 again.
+
+## Downloads
+
+Open the popup on a YouTube tab or paste a video or playlist URL. Leave the trim fields blank for the full video. For a playlist, leave the item field blank for all entries or enter a selection such as `1,3-8`. The **Download folder** setting accepts a full Windows path. Clear the saved field to use your Downloads folder.
+
+You can close and reopen the popup during downloads. It shows active jobs and the helper's last 20 finished jobs for the current Chrome session. Cancel one job or use **Stop all** for jobs started by the current helper.
+
+## Checks
+
+Run `npm test` in `localapp` for download options, native-message framing, connection lifecycle, and job-state checks. Run `npm run lint` and `npm run build` in `extension` to check the popup and background worker.
