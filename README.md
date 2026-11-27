@@ -15,7 +15,7 @@ Download YouTube videos as MP4 or MP3 with a Chrome extension and a Windows help
    ```
 
 3. Open `chrome://extensions`, turn on **Developer mode**, and load `extension/dist` using **Load unpacked**. Copy the extension ID.
-4. Register the helper for your Windows account. The script prompts for the ID. It also accepts `-ExtensionId` for unattended setup or `-CheckOnly` to check dependencies.
+4. Register the helper for your Windows account. Run the command below from the repository root. The script prompts for the ID and accepts `-ExtensionId` for unattended setup or `-CheckOnly` to check dependencies.
 
    ```powershell
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\localapp\setup.ps1

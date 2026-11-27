@@ -36,7 +36,21 @@ foreach ($dependency in $required) {
 
 if ($CheckOnly) { return }
 
-$dist = Join-Path $PSScriptRoot '..\extension\dist'
+$hostDirectory = $PSScriptRoot
+if (-not $hostDirectory) {
+    $currentDirectory = (Get-Location -PSProvider FileSystem).ProviderPath
+    $hostDirectory = @($currentDirectory, (Join-Path $currentDirectory 'localapp')) |
+        Where-Object {
+            (Test-Path -LiteralPath (Join-Path $_ 'nativemessaging.json') -PathType Leaf) -and
+            (Test-Path -LiteralPath (Join-Path $_ 'run.bat') -PathType Leaf)
+        } |
+        Select-Object -First 1
+    if (-not $hostDirectory) {
+        throw 'Run setup.ps1 as a script file, or change to the repository root or localapp folder before pasting it.'
+    }
+}
+
+$dist = Join-Path $hostDirectory '..\extension\dist'
 foreach ($asset in @('index.html', 'manifest.json', 'background.js')) {
     if (-not (Test-Path -LiteralPath (Join-Path $dist $asset) -PathType Leaf)) {
         throw 'Build the extension first. Run npm ci and npm run build inside the extension directory.'
@@ -50,10 +64,10 @@ if ($ExtensionId -cnotmatch '^[a-p]{32}$') {
     throw 'Enter the 32-character extension ID shown in chrome://extensions.'
 }
 
-$template = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'nativemessaging.json') | ConvertFrom-Json
-$template.path = (Get-Item -LiteralPath (Join-Path $PSScriptRoot 'run.bat')).FullName
+$template = Get-Content -Raw -LiteralPath (Join-Path $hostDirectory 'nativemessaging.json') | ConvertFrom-Json
+$template.path = (Get-Item -LiteralPath (Join-Path $hostDirectory 'run.bat')).FullName
 $template.allowed_origins = @("chrome-extension://$ExtensionId/")
-$manifestPath = Join-Path $PSScriptRoot 'nativemessaging.local.json'
+$manifestPath = Join-Path $hostDirectory 'nativemessaging.local.json'
 $json = $template | ConvertTo-Json
 [System.IO.File]::WriteAllText($manifestPath, $json, [System.Text.UTF8Encoding]::new($false))
 
