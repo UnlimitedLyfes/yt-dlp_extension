@@ -33,6 +33,7 @@ export function formatDownloadArguments(options) {
     case "Video":
       if (options.res === "BEST") messageArray.push("-f", "bv");
       else messageArray.push("-S", `res:${options.res.slice(0, -1)}`);
+      messageArray.push("--merge-output-format", "mp4", "--remux-video", "mp4");
       break;
     case "Audio":
       messageArray.push(
