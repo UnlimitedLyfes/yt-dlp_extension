@@ -1,4 +1,10 @@
-export const RESOLUTIONS = ['BEST', '144p', '360p', '1080p'];
+export const RESOLUTIONS = ['BEST', '144p', '240p', '360p', '480p', '720p', '1080p', '1440p', '2160p', '4320p'];
+export const FILE_TYPES = {
+  video: ['mp4', 'mkv', 'webm'],
+  audio: ['mp3', 'm4a', 'opus', 'flac', 'wav'],
+};
+export const BITRATE_FILE_TYPES = ['mp3', 'm4a', 'opus'];
+export const AUDIO_BITRATES = ['auto', '64', '96', '128', '160', '192', '256', '320'];
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 const PLAYLIST_ID = /^[A-Za-z0-9_-]{1,128}$/;
@@ -81,10 +87,18 @@ export function validateDownload(options) {
   const target = parseYouTubeUrl(options?.url);
   if (!target) throw new Error('Enter a YouTube video or playlist URL.');
   const { format, resolution, start, end, playlistItems } = options;
-  if (!['video', 'audio'].includes(format)) throw new Error('Choose MP4 video or MP3 audio.');
+  if (!['video', 'audio'].includes(format)) throw new Error('Choose video or audio.');
   if (format === 'video' && !RESOLUTIONS.includes(resolution)) throw new Error('Choose a video resolution.');
 
-  const download = { ...target, format, resolution, folder: validateFolder(options.folder ?? '') };
+  const fileType = options.fileType === undefined ? FILE_TYPES[format][0] : options.fileType;
+  if (!FILE_TYPES[format].includes(fileType)) throw new Error('Choose a file type for the selected format.');
+
+  const download = { ...target, format, fileType, resolution, folder: validateFolder(options.folder ?? '') };
+  if (format === 'audio' && BITRATE_FILE_TYPES.includes(fileType)) {
+    const bitrate = options.bitrate === undefined ? 'auto' : options.bitrate;
+    if (!AUDIO_BITRATES.includes(bitrate)) throw new Error('Choose an audio bitrate.');
+    download.bitrate = bitrate;
+  }
   if (target.type === 'playlist') {
     download.playlistItems = validatePlaylistSelection(playlistItems ?? '');
   } else {

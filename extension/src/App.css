@@ -21,19 +21,25 @@ form, .form-row {
 
 label, legend, summary { font-weight: 600; }
 
-input, button { font: inherit; }
+input, button, select { font: inherit; }
 
-input:not([type="radio"]), button {
+input:not([type="radio"]), button, select {
   border: 1px solid #b9bec5;
   border-radius: 5px;
   padding: 5px 8px;
   background: white;
 }
 
-input:not([type="radio"]) {
+input:not([type="radio"]), select {
   color: inherit;
   min-width: 0;
   width: 100%;
+}
+
+.output-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 button, summary { cursor: pointer; }

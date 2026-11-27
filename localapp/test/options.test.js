@@ -60,3 +60,33 @@ test('downloads all playlist entries by default and validates selected ranges', 
   assert.throws(() => buildDownloadArgs({ ...playlist, playlistItems: '1 2' }), /numbers or ranges/);
   assert.throws(() => buildDownloadArgs({ ...playlist, playlistItems: '8-3' }), /smaller/);
 });
+
+test('accepts additional video resolutions and configures each video container', () => {
+  for (const resolution of ['240p', '480p', '720p', '1440p', '2160p', '4320p']) {
+    const args = buildDownloadArgs({ ...options, fileType: 'mkv', resolution });
+    assert.equal(args[args.indexOf('-S') + 1], 'res:' + resolution.slice(0, -1));
+    assert.equal(args[args.indexOf('--remux-video') + 1], 'mkv');
+  }
+  const webm = buildDownloadArgs({ ...options, fileType: 'webm' });
+  assert.equal(webm[webm.indexOf('--merge-output-format') + 1], 'webm/mkv');
+  assert.equal(webm[webm.indexOf('--recode-video') + 1], 'webm');
+  assert.throws(() => buildDownloadArgs({ ...options, fileType: 'mp3' }), /file type/);
+});
+
+test('configures bitrates for lossy audio and retains automatic extraction for lossless audio', () => {
+  const audio = { ...options, format: 'audio' };
+  for (const [fileType, encoder] of [['mp3', 'libmp3lame'], ['m4a', 'aac'], ['opus', 'libopus']]) {
+    const args = buildDownloadArgs({ ...audio, fileType, bitrate: '192' });
+    assert.equal(args[args.indexOf('--audio-format') + 1], 'wav');
+    assert.equal(args[args.indexOf('--recode-video') + 1], fileType);
+    assert.match(args[args.indexOf('--postprocessor-args') + 1], new RegExp(encoder + ' -b:a 192k'));
+  }
+  assert.equal(buildDownloadArgs({ ...audio, fileType: 'm4a', bitrate: 'auto' }).includes('--recode-video'), false);
+  for (const fileType of ['flac', 'wav']) {
+    const args = buildDownloadArgs({ ...audio, fileType, bitrate: '192' });
+    assert.equal(args[args.indexOf('--audio-format') + 1], fileType);
+    assert.equal(args.includes('--recode-video'), false);
+  }
+  assert.throws(() => buildDownloadArgs({ ...audio, bitrate: '999' }), /bitrate/);
+  assert.throws(() => buildDownloadArgs({ ...audio, fileType: 'webm' }), /file type/);
+});

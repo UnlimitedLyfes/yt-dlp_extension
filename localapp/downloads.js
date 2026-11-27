@@ -4,7 +4,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { promisify } from 'node:util';
-import { validateDownload } from '../extension/src/communicationUtil.js';
+import { FILE_TYPES, validateDownload } from '../extension/src/communicationUtil.js';
 
 const execFileAsync = promisify(execFile);
 const YTDLP = [
@@ -14,6 +14,11 @@ const YTDLP = [
 const MISSING = 'Install yt-dlp, FFmpeg and ffprobe on PATH, then restart Chrome.';
 const MAX_HISTORY = 20;
 const MAX_ACTIVE = 8;
+const AUDIO_ENCODERS = {
+  mp3: 'libmp3lame',
+  m4a: 'aac',
+  opus: 'libopus',
+};
 
 export function buildDownloadArgs(options, jobId = randomUUID()) {
   const download = validateDownload(options);
@@ -37,15 +42,29 @@ export function buildDownloadArgs(options, jobId = randomUUID()) {
     }
   }
 
+  const { fileType, bitrate } = download;
   if (download.format === 'audio') {
-    args.push('-f', 'ba/b', '-x', '--audio-format', 'mp3');
+    if (bitrate && bitrate !== 'auto') {
+      // Extract lossless audio first so yt-dlp cannot copy an already-matching codec.
+      const encoderArgs = '-c:a ' + AUDIO_ENCODERS[fileType] + ' -b:a ' + bitrate + 'k';
+      const rateMode = fileType === 'opus' ? ' -vbr off' : '';
+      args.push('-f', 'ba/b', '-x', '--audio-format', 'wav', '--recode-video', fileType,
+        '--postprocessor-args', 'VideoConvertor+ffmpeg_o:' + encoderArgs + rateMode);
+    } else {
+      args.push('-f', 'ba/b', '-x', '--audio-format', fileType);
+    }
   } else {
     const resolution = download.resolution === 'BEST' ? [] : ['res:' + download.resolution.slice(0, -1)];
-    args.push(
-      '-f', 'bv*+ba/b',
-      '-S', [...resolution, 'vcodec:h264', 'acodec:aac'].join(','),
-      '--merge-output-format', 'mp4', '--remux-video', 'mp4',
-    );
+    if (fileType === 'mp4') resolution.push('vcodec:h264', 'acodec:aac');
+    if (fileType === 'webm') resolution.push('vext:webm', 'aext:webm');
+    args.push('-f', 'bv*+ba/b');
+    if (resolution.length) args.push('-S', resolution.join(','));
+    if (fileType === 'webm') {
+      args.push('--merge-output-format', 'webm/mkv', '--recode-video', 'webm',
+        '--postprocessor-args', 'VideoConvertor+ffmpeg_o:-c:v libvpx-vp9 -c:a libopus');
+    } else {
+      args.push('--merge-output-format', fileType, '--remux-video', fileType);
+    }
   }
   return [...args, '--', download.url];
 }
@@ -114,7 +133,8 @@ export function createDownloadManager(send, {
     if (missing.length) throw new Error(MISSING);
     if (active.size >= MAX_ACTIVE) throw new Error('Wait for a download to finish before starting another.');
     const job = {
-      id, url: args.at(-1), format: options.format, status: 'starting', files: 0,
+      id, url: args.at(-1), format: options.format, fileType: options.fileType ?? FILE_TYPES[options.format][0],
+      status: 'starting', files: 0,
     };
     const child = launch('yt-dlp', args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
     const entry = { child, job, cancellation: 'none', closed: false, lastError: '' };

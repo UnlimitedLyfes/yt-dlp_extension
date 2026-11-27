@@ -25,6 +25,7 @@
     -webkit-user-select: none;
     -ms-user-select: none;
     cursor:pointer;
+    white-space: nowrap;
 }
 
 .pickerEqual .pickerLabel{

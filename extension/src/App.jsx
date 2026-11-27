@@ -1,25 +1,31 @@
 /* global chrome */
 import { useEffect, useRef, useState } from 'react'
 import Picker from './Picker/Picker.jsx'
-import { parseYouTubeUrl, RESOLUTIONS, validateDownload, validateFolder } from './communicationUtil.js'
+import {
+  AUDIO_BITRATES, BITRATE_FILE_TYPES, FILE_TYPES, RESOLUTIONS, parseYouTubeUrl, validateDownload, validateFolder,
+} from './communicationUtil.js'
 import './App.css'
 
 const FORMAT_OPTIONS = [
-  { value: 'video', label: 'MP4 video' },
-  { value: 'audio', label: 'MP3 audio' },
+  { value: 'video', label: 'Video' },
+  { value: 'audio', label: 'Audio' },
 ]
-const RESOLUTION_OPTIONS = RESOLUTIONS.map(value => ({ value, label: value === 'BEST' ? 'Best' : value }))
 const ACTIVE = new Set(['starting', 'running', 'processing', 'cancelling'])
 const STATUS_LABELS = {
   starting: 'Starting', running: 'Downloading', processing: 'Processing', cancelling: 'Cancelling',
   cancelled: 'Cancelled', completed: 'Completed', failed: 'Failed',
 }
 
+function fileTypeLabel(fileType) {
+  return fileType === 'webm' ? 'WebM' : fileType.toUpperCase()
+}
+
 function App() {
   const port = useRef(null)
   const [options, setOptions] = useState({
-    url: '', format: 'video', resolution: 'BEST', start: '', end: '', playlistItems: '',
+    url: '', format: 'video', resolution: 'BEST', bitrate: 'auto', start: '', end: '', playlistItems: '',
   })
+  const [fileTypes, setFileTypes] = useState({ video: FILE_TYPES.video[0], audio: FILE_TYPES.audio[0] })
   const [activeVideo, setActiveVideo] = useState(null)
   const [folder, setFolder] = useState('')
   const [folderInput, setFolderInput] = useState('')
@@ -33,6 +39,7 @@ function App() {
 
   const target = parseYouTubeUrl(options.url)
   const duration = target?.url === activeVideo?.url ? activeVideo?.duration : null
+  const fileType = fileTypes[options.format]
 
   useEffect(() => {
     const worker = chrome.runtime.connect({ name: 'downloads' })
@@ -137,7 +144,7 @@ function App() {
   function handleDownload(event) {
     event.preventDefault()
     setError('')
-    const requestOptions = { ...options, folder }
+    const requestOptions = { ...options, fileType, folder }
     try {
       validateDownload(requestOptions)
       request({ type: 'download', options: requestOptions })
@@ -205,11 +212,32 @@ function App() {
             evenSpacing onChange={value => setOption('format', value)} />
         </fieldset>
 
-        {options.format === 'video' && <fieldset>
-          <legend>Resolution</legend>
-          <Picker options={RESOLUTION_OPTIONS} name="resolution" value={options.resolution}
-            evenSpacing onChange={value => setOption('resolution', value)} />
-        </fieldset>}
+        <div className="output-options">
+          <label className="form-row">
+            File type
+            <select value={fileType} onChange={event => {
+              const value = event.target.value
+              setError('')
+              setFileTypes(current => ({ ...current, [options.format]: value }))
+            }}>
+              {FILE_TYPES[options.format].map(value => <option key={value} value={value}>{fileTypeLabel(value)}</option>)}
+            </select>
+          </label>
+          {options.format === 'video' && <label className="form-row">
+            Resolution
+            <select value={options.resolution} onChange={event => setOption('resolution', event.target.value)}>
+              {RESOLUTIONS.map(value => <option key={value} value={value}>{value === 'BEST' ? 'Best' : value}</option>)}
+            </select>
+          </label>}
+          {options.format === 'audio' && BITRATE_FILE_TYPES.includes(fileType) && <label className="form-row">
+            Bitrate
+            <select value={options.bitrate} onChange={event => setOption('bitrate', event.target.value)}>
+              {AUDIO_BITRATES.map(value => <option key={value} value={value}>
+                {value === 'auto' ? 'Auto' : value + ' kbps'}
+              </option>)}
+            </select>
+          </label>}
+        </div>
 
         <button className="download-button" type="submit" disabled={!ready || !preferencesReady}>Download</button>
         {error && <p className="error" role="alert">{error}</p>}
@@ -239,7 +267,7 @@ function App() {
           {jobs.map(job => (
             <li key={job.id}>
               <div className="job-heading">
-                <strong>{job.format === 'video' ? 'MP4' : 'MP3'} · {
+                <strong>{fileTypeLabel(job.fileType ?? FILE_TYPES[job.format][0])} · {
                   connection === 'offline' && ACTIVE.has(job.status) ? 'Status unavailable' : STATUS_LABELS[job.status]
                 }</strong>
                 {['running', 'processing'].includes(job.status) && (

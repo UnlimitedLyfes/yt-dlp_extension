@@ -1,6 +1,6 @@
 # YouTube downloader for Chrome
 
-Download YouTube videos as MP4 or MP3 with a Chrome extension and a Windows helper that runs yt-dlp.
+Download YouTube videos and audio with a Chrome extension and a Windows helper that runs yt-dlp.
 
 ## Windows setup
 
@@ -28,6 +28,8 @@ For an existing installation, reload the rebuilt extension on `chrome://extensio
 ## Downloads
 
 Open the popup on a YouTube tab or paste a video or playlist URL. Leave the trim fields blank for the full video. For a playlist, leave the item field blank for all entries or enter a selection such as `1,3-8`. The **Download folder** setting accepts a full Windows path. Clear the saved field to use your Downloads folder.
+
+Choose MP4, MKV, or WebM for video, with resolutions from 144p to 4320p depending on the source. Choose MP3, M4A, Opus, FLAC, or WAV for audio. MP3, M4A, and Opus offer target bitrates from 64 to 320 kbps.
 
 You can close and reopen the popup during downloads. It shows active jobs and the helper's last 20 finished jobs for the current Chrome session. Cancel one job or use **Stop all** for jobs started by the current helper.
 
